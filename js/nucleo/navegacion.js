@@ -12,14 +12,19 @@ const pantallas = {};
 let contenedor = null;
 let actual = { nombre: null };
 let hayGuardia = false;   // hay una entrada extra en el historial para atrapar "atrás"
-let ignorarPop = false;
+let ignorarPop = false;   // hay un history.back() nuestro en camino
+let guardiaEnEspera = false;
 
 export function registrarPantalla(nombre, funcion) { pantallas[nombre] = funcion; }
 
 export function iniciarNavegacion(elemento) {
   contenedor = elemento;
   addEventListener('popstate', () => {
-    if (ignorarPop) { ignorarPop = false; return; }
+    if (ignorarPop) {
+      ignorarPop = false;
+      if (guardiaEnEspera) { guardiaEnEspera = false; ponerGuardia(); }
+      return;
+    }
     hayGuardia = false;
     if (actual.nombre === 'inicio') return;
     if (!cerrarDialogo()) volver(); // con una ventana abierta, "atrás" solo la cierra
@@ -29,6 +34,9 @@ export function iniciarNavegacion(elemento) {
 }
 
 function ponerGuardia() {
+  // Si abren un juego justo al volver al menú, esperamos a que termine ese
+  // "atrás"; de lo contrario el navegador podría salirse de la app.
+  if (ignorarPop) { guardiaEnEspera = true; return; }
   if (!hayGuardia) { history.pushState({ guardia: true }, ''); hayGuardia = true; }
 }
 
@@ -48,6 +56,7 @@ export function ir(nombre, datos) {
   const ciclo = pantallas[nombre](contenedor, datos);
   if (actual.nombre === nombre) Object.assign(actual, ciclo);
   if (nombre === 'inicio') {
+    guardiaEnEspera = false;
     if (hayGuardia) { hayGuardia = false; ignorarPop = true; history.back(); }
   } else ponerGuardia();
 }

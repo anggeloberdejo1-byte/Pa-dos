@@ -3,7 +3,7 @@
 // en segundo plano. Un cambio publicado se ve la SEGUNDA vez que se abre la app.
 //
 // Al agregar un juego: suma sus archivos a ARCHIVOS y sube el número de VERSION.
-const VERSION = 2;
+const VERSION = 3;
 const PREFIJO = 'padedos-';
 const CACHE = `${PREFIJO}v${VERSION}`;
 
