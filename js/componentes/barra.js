@@ -1,6 +1,6 @@
 // Barra superior: volver, título y botón para silenciar.
 import { crear } from '../nucleo/dom.js';
-import { volver } from '../nucleo/navegacion.js';
+import { volver, irACasa } from '../nucleo/navegacion.js';
 import { estaSilenciado, alternarSilencio } from '../nucleo/sonido.js';
 
 export function botonSilencio() {
@@ -16,9 +16,14 @@ export function botonSilencio() {
   return boton;
 }
 
-export function crearBarra(titulo, { extra } = {}) {
+/** Botón 🏠 para salir del juego al menú principal. */
+export const botonCasa = () => crear('button.boton-icono.boton-casa', {
+  type: 'button', 'aria-label': 'Ir al inicio', onclick: irACasa,
+}, '🏠');
+
+export function crearBarra(titulo, { extra, casa = false } = {}) {
   return crear('header.barra', {},
     crear('button.boton-icono', { type: 'button', 'aria-label': 'Volver', onclick: volver }, '←'),
     titulo instanceof Node ? titulo : crear('h1.barra-titulo', {}, titulo),
-    extra, botonSilencio());
+    extra, casa && botonCasa(), botonSilencio());
 }

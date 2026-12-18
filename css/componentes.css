@@ -165,3 +165,36 @@
 .turno-botones.de-tres { grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .turno-botones.de-tres .boton { font-size: 1.2rem; padding: 8px 4px; }
 .boton-extra { --cara: var(--amarillo); --canto: #a87508; }
+
+/* Cartas doradas y retos */
+.reto-carta { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 18px; background: var(--amarillo); color: var(--tinta); font-weight: 800; font-size: 1.125rem; line-height: 1.15; }
+.dorada { background: linear-gradient(140deg, #ffe89a, #ffc52e 45%, #fff3c4 60%, #f7a91c); }
+.dorada .carta-categoria, .dorada .carta-pista { color: #5b2a00; }
+.dorada .reto-carta { background: var(--crema); }
+
+/* ---------- Salir al inicio ---------- */
+.tapa .boton-casa { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 18px; background: rgb(34 8 46 / .16); }
+.boton-salida { --cara: #3d1a49; --canto: #6a3a75; color: #fff6ec; }
+
+/* ---------- Teléfono en la frente ---------- */
+.frente-espera { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; overflow-y: auto;
+  padding: calc(20px + env(safe-area-inset-top)) max(24px, calc(50vw - 216px)) calc(20px + env(safe-area-inset-bottom)); background: var(--noche); font-size: 1.125rem; }
+.frente-espera .titular { font-size: clamp(2.2rem, 10.5vw, 3.2rem); }
+.frente-espera .boton { margin-top: 12px; flex: none; }
+.frente-dibujo { font-size: 5.5rem; line-height: 1; animation: ponerse-de-lado 2.4s ease-in-out infinite; }
+@keyframes ponerse-de-lado { 0%, 15% { transform: rotate(0); } 45%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+.mesa-frente { position: relative; container-type: size; }
+.rotor { position: absolute; top: 50%; left: 50%; width: 100cqw; height: 100cqh; transform: translate(-50%, -50%) rotate(var(--giro, 0deg)); display: flex; flex-direction: column; gap: 10px; }
+.rotor.de-lado { width: 100cqh; height: 100cqw; }
+.frente-contenido { flex: 1; min-height: 0; display: flex; position: relative; border-radius: 32px; overflow: hidden; background: var(--crema); color: var(--tinta); }
+.frente-carta { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 16px 24px; text-align: center; }
+.frente-carta .carta-pista { margin-top: 4px; }
+.frente-veredicto { margin: auto; font-size: 5rem; font-weight: 800; line-height: 1; }
+.rotor[data-veredicto='acierto'] .frente-contenido { background: var(--lima); }
+.rotor[data-veredicto='pasar'] .frente-contenido { background: var(--naranja); }
+.frente-sin-pases { position: absolute; inset: auto 0 0; padding: 12px; background: #ff6b5e; font-size: 1.5rem; font-weight: 800; text-align: center; }
+.frente-controles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.frente-controles[hidden] { display: none; }
+.frente-controles .boton { min-height: 64px; }
+
+.ficha-todas { grid-column: 1 / -1; min-height: 60px; font-size: 1.125rem; }

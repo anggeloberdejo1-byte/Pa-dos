@@ -25,3 +25,13 @@ Los premios del final están en `juegos/premios.json` y los comparten todos los 
 2. Añadir `cargar` y `lema` a su ficha en `juegos/catalogo.js`.
 3. Enlazar su CSS en `index.html`.
 4. Sumar los archivos a `ARCHIVOS` en `sw.js` y subir `VERSION`.
+
+## Charadas: lo que se puede editar
+
+En `juegos/charadas/cartas.json`:
+
+- `categorias` y `cartas`: para una categoría nueva, agréguenla en las dos partes con el mismo `id`.
+- `retos`: formas locas de actuar ("En cámara lenta").
+- `doradas`: cartas difíciles que salen de sorpresa y valen 2 puntos.
+
+Las cartas que escriben ustedes desde la app ("Nuestras cartas") se guardan solo en ese teléfono.

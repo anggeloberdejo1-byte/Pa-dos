@@ -3,7 +3,7 @@
 // en segundo plano. Un cambio publicado se ve la SEGUNDA vez que se abre la app.
 //
 // Al agregar un juego: suma sus archivos a ARCHIVOS y sube el número de VERSION.
-const VERSION = 4;
+const VERSION = 5;
 const PREFIJO = 'padedos-';
 const CACHE = `${PREFIJO}v${VERSION}`;
 
@@ -13,17 +13,17 @@ const ARCHIVOS = [
   'fuentes/baloo2-500.woff', 'fuentes/baloo2-800.woff',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-maskable-512.png', 'iconos/apple-touch-icon.png',
   'js/app.js', 'js/config.js',
-  'js/nucleo/almacen.js', 'js/nucleo/dom.js', 'js/nucleo/mazo.js', 'js/nucleo/navegacion.js',
+  'js/nucleo/almacen.js', 'js/nucleo/dom.js', 'js/nucleo/mazo.js', 'js/nucleo/inclinacion.js', 'js/nucleo/navegacion.js',
   'js/nucleo/pantalla-activa.js', 'js/nucleo/sonido.js',
   'js/componentes/barra.js', 'js/componentes/confeti.js', 'js/componentes/dialogo.js', 'js/componentes/puntaje.js',
-  'js/componentes/lienzo.js', 'js/componentes/juego-cartas.js', 'js/componentes/partida.js',
+  'js/componentes/lienzo.js', 'js/componentes/juego-cartas.js', 'js/componentes/frente.js', 'js/componentes/partida.js',
   'js/componentes/ruleta.js', 'js/componentes/selector.js', 'js/componentes/tapa.js', 'js/componentes/tarjeta.js',
   'js/componentes/temporizador.js',
   'js/pantallas/bienvenida.js', 'js/pantallas/inicio.js', 'js/pantallas/marcador.js',
   'juegos/catalogo.js', 'juegos/premios.json',
-  'juegos/charadas/charadas.js', 'juegos/charadas/cartas.json',
+  'juegos/charadas/charadas.js', 'juegos/charadas/propias.js', 'juegos/charadas/charadas.css', 'juegos/charadas/cartas.json',
   'juegos/dibuja/dibuja.js', 'juegos/dibuja/dibuja.css', 'juegos/dibuja/cartas.json',
-  'juegos/tararea/tararea.js', 'juegos/tararea/tararea.css', 'juegos/tararea/cartas.json',
+  'juegos/tararea/tararea.js', 'juegos/tararea/cartas.json',
 ];
 
 self.addEventListener('install', (e) => {

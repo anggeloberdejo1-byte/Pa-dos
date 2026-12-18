@@ -12,7 +12,7 @@ import { crearLienzo, guardarImagen } from '../../js/componentes/lienzo.js';
 import { tapa } from '../../js/componentes/tapa.js';
 import {
   crearEscenario, cargarContenido, cartasElegidas, nodosConfiguracion, nodosSorteo,
-  textoRonda, crearEscenaTurno, prepararFinal,
+  textoRonda, textoTurno, crearEscenaTurno, prepararFinal,
 } from '../../js/componentes/partida.js';
 
 const CAMBIOS = 2;               // veces que se puede cambiar la palabra por turno
@@ -52,7 +52,7 @@ export default function dibuja(contenedor, ficha) {
   function configurar() {
     partida = null;
     fase(...nodosConfiguracion({
-      ficha, contenido, config, reglas: REGLAS, tiempos: [45, 60, 90], rondas: [1, 2, 3, 5],
+      ficha, contenido, config, elegirModo: true, reglas: REGLAS, tiempos: [45, 60, 90], rondas: [1, 2, 3, 5],
       necesita: (c) => c.rondas * 2 * (1 + CAMBIOS),
       alEmpezar: () => iniciar(),
     }));
@@ -122,7 +122,7 @@ export default function dibuja(contenedor, ficha) {
     }
 
     fase(
-      crearBarra('Tu palabra secreta'),
+      crearBarra('Tu palabra secreta', { casa: true }),
       mesa,
       crear('p.frase', {}, 'Memorízala. Al empezar, pon el teléfono donde los dos lo vean.'),
       crear('div.acciones.al-fondo', {}, otra,
@@ -249,6 +249,7 @@ export default function dibuja(contenedor, ficha) {
     recalcular();
 
     fase(
+      crearBarra(textoTurno(partida), { casa: true }),
       crear('div.partida-resumen', {}, titulo, detalle),
       crear('figure.cuadro.cuadro-resultado', {},
         crear('img', { src: imagen, alt: `Dibujo de ${carta.texto}` }),

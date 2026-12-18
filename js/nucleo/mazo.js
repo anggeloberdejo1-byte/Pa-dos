@@ -12,21 +12,23 @@ export function crearMazo(idJuego, cartas) {
   if (cartas.every((c) => vistas.has(c.id))) {
     cartas.forEach((c) => vistas.delete(c.id));
   }
-  const pila = [
-    ...mezclar(cartas.filter((c) => !vistas.has(c.id))),
-    ...mezclar(cartas.filter((c) => vistas.has(c.id))),
-  ];
+  const nuevas = mezclar(cartas.filter((c) => !vistas.has(c.id)));
+  const repetidas = mezclar(cartas.filter((c) => vistas.has(c.id)));
+  let ultima = null; // categoría de la carta anterior, para ir variando
 
   return {
     /** Devuelve la siguiente carta, o null si ya no quedan. */
     sacar() {
-      const carta = pila.shift() ?? null;
+      const pila = nuevas.length ? nuevas : repetidas;
+      const otra = pila.findIndex((c) => c.categoria?.id !== ultima);
+      const carta = pila.splice(Math.max(otra, 0), 1)[0] ?? null;
       if (carta) {
+        ultima = carta.categoria?.id ?? null;
         vistas.add(carta.id);
         guardar(clave, [...vistas]);
       }
       return carta;
     },
-    get quedan() { return pila.length; },
+    get quedan() { return nuevas.length + repetidas.length; },
   };
 }

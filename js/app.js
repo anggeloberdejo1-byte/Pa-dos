@@ -23,6 +23,7 @@ function juego(contenedor, ficha) {
     });
   return {
     alSalir() { vigente = false; ciclo?.alSalir?.(); },
+    alCasa() { if (ciclo?.alCasa) ciclo.alCasa(); else ir('inicio'); },
     alVolver() { if (ciclo?.alVolver) ciclo.alVolver(); else ir('inicio'); },
   };
 }

@@ -35,5 +35,5 @@ export default (contenedor, ficha) => crearJuegoDeCartas(contenedor, ficha, {
   ],
   unidad: ['punto', 'puntos'],
   extraCarta: (contenido, partida) => partida.voz === 'loca'
-    && crear('span.reto-voz', {}, emoji('🤪'), alAzar(contenido.datos.voces)),
+    && crear('span.reto-carta', {}, emoji('🤪'), alAzar(contenido.datos.voces)),
 });

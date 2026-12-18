@@ -46,6 +46,12 @@ export function volver() {
   else ir('inicio');
 }
 
+/** Sale al menú principal; si hay una partida, el juego pide confirmación. */
+export function irACasa() {
+  if (actual.alCasa) actual.alCasa();
+  else ir('inicio');
+}
+
 export function ir(nombre, datos) {
   actual.alSalir?.();
   quitarConfeti();
