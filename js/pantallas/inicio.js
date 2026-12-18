@@ -50,6 +50,8 @@ export function inicio(contenedor) {
       onclick: () => { sonido.toque(); ir('marcador'); },
     }, crearPuntaje({ jugadores: leerJugadores(), puntos: totales() }),
     crear('span.marcador-pie', { id: 'ver-marcador' }, 'Partidas ganadas · ver marcador')),
+    crear('button.entrada-dos', { type: 'button', onclick: () => { sonido.toque(); ir('dos'); } },
+      emoji('📱'), crear('span', {}, crear('strong', {}, 'Jugar con dos celulares'), 'Cada uno en el suyo, con un código'), emoji('📱')),
     ...secciones,
   );
 }

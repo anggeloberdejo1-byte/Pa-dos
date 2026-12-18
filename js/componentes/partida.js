@@ -21,9 +21,10 @@ const RUTA_PREMIOS = new URL('../../juegos/premios.json', import.meta.url);
  * Maneja el cambio de fases dentro de un juego, la pausa automática y la salida.
  *  - enCurso():     true si hay una partida que se perdería al salir
  *  - alAbandonar(): qué mostrar si confirman que quieren salir
+ *  - textoSalida:   { titulo, texto, si, no } para cambiar la pregunta (opcional)
  * El juego debe devolver `ciclo` a la navegación.
  */
-export function crearEscenario({ contenedor, enCurso, alAbandonar }) {
+export function crearEscenario({ contenedor, enCurso, alAbandonar, textoSalida }) {
   const escenario = {
     vivo: true,
     limpiar: null, // detiene lo que esté corriendo en la fase actual
@@ -48,7 +49,7 @@ export function crearEscenario({ contenedor, enCurso, alAbandonar }) {
     const salir = await confirmar({
       titulo: '¿Salir de la partida?',
       texto: 'Se pierden los puntos de esta partida.',
-      si: 'Salir', no: 'Seguir jugando',
+      si: 'Salir', no: 'Seguir jugando', ...textoSalida,
     });
     return salir && escenario.vivo;
   }
@@ -264,11 +265,12 @@ export function crearEscenaTurno({ segundos, insignia, cuerpo, pie, notaPausa, a
  *  - claveRecord: con qué opciones se compara el récord en equipo
  *  - propio: { titulo, detalle, puntaje } para juegos sin ganador ni premio
  *  - extra:  nodo opcional entre el premio y los botones
+ *  - elegir(lista): cómo sortear el premio (con dos celulares debe salir el mismo)
  */
-export function prepararFinal({ ficha, jugadores, partida, premios, unidad, extra, alRevancha, alConfigurar, claveRecord, propio }) {
+export function prepararFinal({ ficha, jugadores, partida, premios, unidad, extra, alRevancha, alConfigurar, claveRecord, propio, elegir = alAzar, textoConfigurar = 'Cambiar opciones' }) {
   const { puntos, modo, rondas, segundos, niveles } = partida;
   const total = puntos[0] + puntos[1];
-  const nivelPremio = alAzar(niveles);
+  const nivelPremio = elegir(niveles);
   let encabezado, detalle, premio, festejar = true;
 
   if (propio) {
@@ -278,11 +280,11 @@ export function prepararFinal({ ficha, jugadores, partida, premios, unidad, extr
     const gana = puntos[0] > puntos[1] ? 0 : 1;
     registrarPartida(ficha.id, gana);
     encabezado = `¡Ganó ${jugadores[gana].nombre}!`;
-    premio = alAzar(premios.ganador[nivelPremio])
+    premio = elegir(premios.ganador[nivelPremio])
       .replaceAll('{gana}', jugadores[gana].nombre)
       .replaceAll('{pierde}', jugadores[1 - gana].nombre);
   } else {
-    premio = alAzar(premios.juntos[nivelPremio]);
+    premio = elegir(premios.juntos[nivelPremio]);
     if (modo === 'duelo') {
       registrarPartida(ficha.id, null);
       encabezado = '¡Empate!';
@@ -321,7 +323,7 @@ export function prepararFinal({ ficha, jugadores, partida, premios, unidad, extr
       extra,
       crear('div.acciones.al-fondo', {},
         crear('button.boton.boton-principal', { type: 'button', onclick: () => { sonido.toque(); alRevancha(); } }, propio ? 'Jugar otra vez' : 'Revancha'),
-        crear('button.boton', { type: 'button', onclick: alConfigurar }, 'Cambiar opciones'),
+        crear('button.boton', { type: 'button', onclick: alConfigurar }, textoConfigurar),
         crear('button.boton.boton-plano', { type: 'button', onclick: () => ir('inicio') }, 'Volver al menú')),
     ],
     celebrar() { if (festejar) { sonido.ganar(); lanzarConfeti(); } },

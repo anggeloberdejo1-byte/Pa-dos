@@ -1,6 +1,7 @@
 # Pa' Dos — juegos para parejas
 
 App web (PWA) sin internet, sin cuentas, sin anuncios y sin rastreo.
+Solo el modo "dos celulares" necesita internet.
 
 ## Probar en la computadora
 ```
@@ -26,6 +27,13 @@ Los premios del final están en `juegos/premios.json` y los comparten todos los 
 - Por rondas (`js/componentes/juego-rondas.js`): Conoces, Probable, Prefieres, Preguntas, Verdad o reto, Yo nunca, Baja un dedo, Piropos, Ruleta de retos, Reflejos, Memoria, Trivia.
 - Pantalla partida en dos (`js/componentes/mitades.js`): Prefieres, Yo nunca, Baja un dedo, Reflejos.
 - Con flujo propio: Dibuja, Ruleta de citas, Frasco de deseos, Retos de la semana.
+
+## Dos celulares
+- `js/nucleo/red.js` — conexión directa entre los teléfonos a partir del código
+- `js/pantallas/dos.js` — sala, turnos y pantallas (manda quien creó la sala)
+- `js/dos/juegos.js` — reglas de cada juego; para sumar uno, agregarlo a esa lista
+
+Usa servicios públicos ajenos: PeerJS para presentar los teléfonos, y Google y Cloudflare para que se encuentren. Si cambian los mensajes entre teléfonos, subir `PROTOCOLO` en `dos.js`.
 
 ## Agregar un juego
 1. Crear `juegos/<juego>/` con su módulo, estilos y JSON.

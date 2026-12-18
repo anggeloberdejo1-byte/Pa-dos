@@ -6,6 +6,7 @@ import { NOMBRE_APP } from './config.js';
 import { bienvenida } from './pantallas/bienvenida.js';
 import { inicio, aplicarTema } from './pantallas/inicio.js';
 import { marcador } from './pantallas/marcador.js';
+import { dos } from './pantallas/dos.js';
 import { crearBarra } from './componentes/barra.js';
 
 /** Carga el módulo del juego solo cuando se abre. */
@@ -34,6 +35,7 @@ iniciarNavegacion(document.querySelector('#app'));
 registrarPantalla('bienvenida', bienvenida);
 registrarPantalla('inicio', inicio);
 registrarPantalla('marcador', marcador);
+registrarPantalla('dos', dos);
 registrarPantalla('juego', juego);
 ir(leerJugadores() ? 'inicio' : 'bienvenida');
 

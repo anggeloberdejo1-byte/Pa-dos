@@ -253,3 +253,25 @@
 .bloque-extra .emoji { font-size: 1.8rem; }
 .semana-racha { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px; border-radius: 22px; background: var(--color); color: var(--tinta); font-weight: 800; line-height: 1.15; }
 .semana-racha strong { font-size: 2.2rem; line-height: 1; white-space: nowrap; }
+
+/* ---------- Dos celulares ---------- */
+.entrada-dos { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 10px 16px; border: 0; border-radius: 22px; background: #6fe0d0; color: var(--tinta); box-shadow: 0 6px 0 #2b6f70; text-align: left; line-height: 1.15; }
+.entrada-dos:active { transform: translateY(4px); box-shadow: 0 2px 0 #2b6f70; }
+.entrada-dos > span:nth-child(2) { flex: 1; }
+.entrada-dos strong { display: block; font-size: 1.25rem; font-weight: 800; }
+.entrada-dos .emoji { font-size: 1.8rem; }
+.buscando { font-size: 4.2rem; line-height: 1.2; display: flex; justify-content: center; align-items: center; gap: 12px; }
+.buscando span { font-size: 2.4rem; animation: latir 1.1s ease-in-out infinite; }
+@keyframes latir { 50% { transform: scale(1.35); } }
+.codigo { text-align: center; font-size: clamp(3.4rem, 18vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--amarillo); }
+[data-tema='claro'] .codigo { color: var(--rosado); }
+.codigo-forma { display: grid; gap: 10px; }
+.codigo-campo { margin: 0; text-align: center; font-size: 2rem; letter-spacing: .12em; }
+.sin-conexion { position: fixed; z-index: 10; left: 50%; top: calc(70px + env(safe-area-inset-top)); transform: translateX(-50%); width: max-content; max-width: 90vw; padding: 12px 20px; border-radius: 20px; background: var(--amarillo); color: var(--tinta); font-weight: 800; text-align: center; }
+.sin-conexion[hidden] { display: none; }
+.respuesta.elegida { outline: 3px solid var(--amarillo); opacity: 1; }
+.respuesta.vista { cursor: default; display: flex; align-items: center; }
+.quien { font-size: 1.6rem; line-height: 1; }
+.titular-corto { text-align: center; font-size: clamp(1.8rem, 8.5vw, 2.6rem); }
+.reloj-barra { margin-left: auto; }
+.reloj-barra .reloj { font-size: 2.8rem; }
