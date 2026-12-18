@@ -1,0 +1,58 @@
+{
+  "_ayuda": [
+    "Salen al final de cada partida, según el nivel elegido. Los usan todos los juegos.",
+    "En 'ganador' usa {gana} y {pierde} para los nombres. 'juntos' sale en empates y en modo equipo."
+  ],
+  "ganador": {
+    "suave": [
+      "{pierde} le prepara a {gana} su merienda favorita.",
+      "{gana} elige la próxima película y {pierde} no puede quejarse.",
+      "{pierde} lava los platos la próxima vez, con una sonrisa.",
+      "{pierde} le dice a {gana} tres cosas que le admira.",
+      "{gana} manda en la música por el resto de la noche.",
+      "{pierde} baila treinta segundos la canción que elija {gana}.",
+      "{pierde} le sirve agua a {gana} como mesero de lujo.",
+      "{gana} se toma una selfie con {pierde} poniendo cara de derrota."
+    ],
+    "romantico": [
+      "{pierde} le da a {gana} un masaje de manos de tres minutos.",
+      "{pierde} le dedica una canción a {gana}, cantada y mirándose a los ojos.",
+      "{gana} recibe un abrazo de un minuto completo.",
+      "{pierde} cuenta el momento en que más se enamoró de {gana}.",
+      "{pierde} planea la próxima cita con todos los detalles.",
+      "{gana} escoge una canción lenta y la bailan completa.",
+      "{pierde} le escribe a {gana} un mensaje de amor para leer mañana.",
+      "{gana} recibe desayuno en la cama este fin de semana."
+    ],
+    "picante": [
+      "{pierde} le da a {gana} un masaje de espalda de cinco minutos.",
+      "{gana} recibe un beso de veinte segundos, sin prisa.",
+      "{pierde} le susurra a {gana} al oído lo que más le atrae.",
+      "{gana} elige dónde recibir tres besos.",
+      "{pierde} baila para {gana} una canción completa, muy en serio.",
+      "{gana} pide un deseo para esta noche. Se negocia con cariño.",
+      "{pierde} se quita una prenda que elija {gana}. Las medias valen.",
+      "{pierde} hace su mejor intento de seducción sin decir una palabra."
+    ]
+  },
+  "juntos": {
+    "suave": [
+      "Choquen los cinco y pidan su antojo favorito.",
+      "Tómense una selfie de campeones, con la pose más ridícula.",
+      "Bailen juntos la próxima canción que suene.",
+      "Inventen un saludo secreto de pareja."
+    ],
+    "romantico": [
+      "Abrácense durante una canción completa.",
+      "Cada uno dice qué fue lo que más le enamoró hoy.",
+      "Pongan fecha a una cita esta semana.",
+      "Bailen un bolero con la luz apagada."
+    ],
+    "picante": [
+      "Beso de treinta segundos. Cuenten mentalmente, si pueden.",
+      "Masaje para los dos: cinco minutos cada uno.",
+      "Cada uno le susurra al otro un plan para esta noche.",
+      "Se dan un beso donde el otro señale."
+    ]
+  }
+}

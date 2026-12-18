@@ -1,0 +1,56 @@
+// Service worker: guarda la app completa en el teléfono para jugar sin internet.
+// Estrategia: responde siempre desde lo guardado y, si hay conexión, actualiza
+// en segundo plano. Un cambio publicado se ve la SEGUNDA vez que se abre la app.
+//
+// Al agregar un juego: suma sus archivos a ARCHIVOS y sube el número de VERSION.
+const VERSION = 2;
+const PREFIJO = 'padedos-';
+const CACHE = `${PREFIJO}v${VERSION}`;
+
+const ARCHIVOS = [
+  './', 'index.html', 'manifest.webmanifest',
+  'css/base.css', 'css/componentes.css',
+  'fuentes/baloo2-500.woff', 'fuentes/baloo2-800.woff',
+  'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/icono-maskable-512.png', 'iconos/apple-touch-icon.png',
+  'js/app.js', 'js/config.js',
+  'js/nucleo/almacen.js', 'js/nucleo/dom.js', 'js/nucleo/mazo.js', 'js/nucleo/navegacion.js',
+  'js/nucleo/pantalla-activa.js', 'js/nucleo/sonido.js',
+  'js/componentes/barra.js', 'js/componentes/confeti.js', 'js/componentes/dialogo.js', 'js/componentes/puntaje.js',
+  'js/componentes/lienzo.js', 'js/componentes/partida.js',
+  'js/componentes/ruleta.js', 'js/componentes/selector.js', 'js/componentes/tapa.js', 'js/componentes/tarjeta.js',
+  'js/componentes/temporizador.js',
+  'js/pantallas/bienvenida.js', 'js/pantallas/inicio.js', 'js/pantallas/marcador.js',
+  'juegos/catalogo.js', 'juegos/premios.json',
+  'juegos/charadas/charadas.js', 'juegos/charadas/charadas.css', 'juegos/charadas/cartas.json',
+  'juegos/dibuja/dibuja.js', 'juegos/dibuja/dibuja.css', 'juegos/dibuja/cartas.json',
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => c.addAll(ARCHIVOS.map((a) => new Request(a, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  // Solo borra versiones viejas de ESTA app (el dominio puede alojar otras).
+  e.waitUntil(caches.keys()
+    .then((claves) => Promise.all(claves
+      .filter((c) => c.startsWith(PREFIJO) && c !== CACHE).map((c) => caches.delete(c))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (e) => {
+  const { request } = e;
+  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const guardada = await cache.match(request, { ignoreSearch: true });
+    const red = fetch(request.url, { cache: 'no-cache' }).then((r) => {
+      if (r.ok) return cache.put(request.url.split('?')[0], r.clone()).then(() => r);
+      return r;
+    });
+    if (!guardada) return red;
+    e.waitUntil(red.catch(() => {})); // sin internet: nos quedamos con lo guardado
+    return guardada;
+  })());
+});

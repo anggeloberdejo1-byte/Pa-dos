@@ -1,0 +1,38 @@
+// Catálogo de juegos en el orden del menú.
+// Un juego aparece "jugable" cuando tiene `cargar`, que importa su módulo.
+// Cada módulo exporta por defecto una función (contenedor) => ciclo de pantalla
+// (ver js/nucleo/navegacion.js).
+export const SECCIONES = [
+  { nombre: 'Actuar y adivinar', emoji: '🎭', juegos: [
+    { id: 'charadas', nombre: 'Charadas', emoji: '🎭', color: '#ff5c8f', lema: 'Actúa sin hablar. Adivina contra reloj.',
+      cargar: () => import('./charadas/charadas.js') },
+    { id: 'dibuja', nombre: 'Dibuja y adivina', emoji: '🎨', color: '#ffb03d', lema: 'Dibuja con el dedo. Adivina volando.',
+      cargar: () => import('./dibuja/dibuja.js') },
+    { id: 'tararea', nombre: 'Tararea la canción', emoji: '🎶', color: '#ffd23f' },
+    { id: 'prohibida', nombre: 'Palabra prohibida', emoji: '🤐', color: '#ff6f61' },
+  ] },
+  { nombre: 'Conocerse y conversar', emoji: '💬', juegos: [
+    { id: 'conoces', nombre: '¿Qué tanto me conoces?', emoji: '🕵️', color: '#c084fc' },
+    { id: 'probable', nombre: '¿Quién es más probable que…?', emoji: '🫵', color: '#f59ad6' },
+    { id: 'prefieres', nombre: '¿Qué prefieres?', emoji: '🤔', color: '#8fb4ff' },
+    { id: 'preguntas', nombre: 'Preguntas para conversar', emoji: '💬', color: '#6fe0d0' },
+  ] },
+  { nombre: 'Atrevidos', emoji: '🔥', juegos: [
+    { id: 'verdad', nombre: 'Verdad o reto', emoji: '😈', color: '#ff5252' },
+    { id: 'yonunca', nombre: 'Yo nunca nunca', emoji: '🙈', color: '#ff7ac0' },
+    { id: 'dedo', nombre: 'Baja un dedo', emoji: '🖐️', color: '#ffb35c' },
+    { id: 'piropos', nombre: 'Batalla de piropos', emoji: '🌹', color: '#ff4d7d' },
+  ] },
+  { nombre: 'Rápidos y competencia', emoji: '⚡', juegos: [
+    { id: 'ruleta', nombre: 'Ruleta de retos', emoji: '🎡', color: '#b78bff' },
+    { id: 'reflejos', nombre: 'Duelo de reflejos', emoji: '⚡', color: '#ffe14d' },
+    { id: 'memoria', nombre: 'Memoria de pareja', emoji: '🃏', color: '#7fd6ff' },
+    { id: 'trivia', nombre: 'Trivia', emoji: '🧠', color: '#ff9ecb' },
+  ] },
+  { nombre: 'Planear juntos', emoji: '💡', juegos: [
+    { id: 'citas', nombre: 'Ruleta de citas', emoji: '🌃', color: '#9da2ff' },
+    { id: 'frasco', nombre: 'Frasco de deseos', emoji: '🫙', color: '#b8f23c' },
+    { id: 'semana', nombre: 'Retos de la semana', emoji: '📅', color: '#ffa26b' },
+  ] },
+];
+export const JUEGOS = SECCIONES.flatMap((s) => s.juegos);

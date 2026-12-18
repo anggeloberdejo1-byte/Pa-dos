@@ -1,0 +1,185 @@
+{
+  "_ayuda": [
+    "Para agregar cartas, escribe el texto entre comillas dentro de la lista que corresponda y sepáralo con coma.",
+    "Si quieres mostrar una pista pequeña debajo (por ejemplo el artista), usa una barra: \"Título | Artista\"."
+  ],
+  "categorias": [
+    { "id": "pantalla", "nombre": "Películas y series", "emoji": "🎬" },
+    { "id": "canciones", "nombre": "Canciones", "emoji": "🎵" },
+    { "id": "personajes", "nombre": "Personajes", "emoji": "⭐" },
+    { "id": "situaciones", "nombre": "Situaciones", "emoji": "🤸" },
+    { "id": "latino", "nombre": "Sabor latino", "emoji": "🌴" },
+    { "id": "refranes", "nombre": "Refranes", "emoji": "🦜" }
+  ],
+  "cartas": {
+    "pantalla": {
+      "suave": [
+        "El Rey León", "Rápidos y furiosos", "Buscando a Nemo", "Jurassic Park", "Shrek", "Coco", "Encanto",
+        "Spider-Man", "Harry Potter", "Star Wars", "Toy Story", "Mi pobre angelito", "Rocky", "Karate Kid",
+        "King Kong", "Tiburón", "Piratas del Caribe", "Frozen", "Misión imposible", "La máscara", "Matrix",
+        "E.T., el extraterrestre", "Forrest Gump", "El Chavo del 8", "Yo soy Betty, la fea", "La casa de papel",
+        "El juego del calamar", "¡Asu Mare! | Película peruana", "Al fondo hay sitio | Serie peruana",
+        "Sanky Panky | Película dominicana", "Los Simpson", "Stranger Things", "Merlina", "Barbie", "El conjuro",
+        "El exorcista", "Terminator", "Minions", "Dragon Ball Z", "Los cazafantasmas", "Volver al futuro",
+        "El planeta de los simios"
+      ],
+      "romantico": [
+        "Titanic", "Diario de una pasión", "Mujer bonita", "Ghost: la sombra del amor", "La La Land",
+        "Bajo la misma estrella", "10 cosas que odio de ti", "Como si fuera la primera vez", "La Bella y la Bestia",
+        "La dama y el vagabundo", "Crepúsculo", "Romeo y Julieta", "Yo antes de ti", "María la del Barrio",
+        "Pasión de gavilanes", "Orgullo y prejuicio", "Como agua para chocolate", "La Sirenita",
+        "El diario de Bridget Jones", "Aladdín"
+      ],
+      "picante": [
+        "Cincuenta sombras de Grey", "Magic Mike", "Bridgerton", "Amigos con beneficios", "Sex and the City",
+        "Élite", "Bajos instintos", "Nueve semanas y media", "Moulin Rouge", "Burlesque", "Sr. y Sra. Smith",
+        "Sex Education", "Virgen a los 40", "Y tu mamá también", "Ojos bien cerrados", "Dirty Dancing"
+      ]
+    },
+    "canciones": {
+      "suave": [
+        "Suavemente | Elvis Crespo", "La bilirrubina | Juan Luis Guerra", "Ojalá que llueva café | Juan Luis Guerra",
+        "El Niágara en bicicleta | Juan Luis Guerra", "Despacito | Luis Fonsi y Daddy Yankee", "Gasolina | Daddy Yankee",
+        "La vaca | Mala Fe", "Abusadora | Wilfrido Vargas", "El africano | Wilfrido Vargas",
+        "El baile del perrito | Wilfrido Vargas", "La dueña del swing | Los Hermanos Rosario", "El tiburón | Proyecto Uno",
+        "El venao | Los Cantantes", "Kulikitaka | Toño Rosario", "Pedro Navaja | Rubén Blades",
+        "La vida es un carnaval | Celia Cruz", "La negra tiene tumbao | Celia Cruz", "El cantante | Héctor Lavoe",
+        "Periódico de ayer | Héctor Lavoe", "Llorarás | Oscar D'León", "Rebelión | Joe Arroyo",
+        "Vivir mi vida | Marc Anthony", "La camisa negra | Juanes", "Waka Waka | Shakira", "Ojos así | Shakira",
+        "Macarena | Los del Río", "Livin' la vida loca | Ricky Martin", "La copa de la vida | Ricky Martin",
+        "Cariñito | Los Hijos del Sol", "La flor de la canela | Chabuca Granda", "Muchacho provinciano | Chacalón",
+        "Contigo Perú | Arturo \"Zambo\" Cavero", "Cielito lindo | Clásico mexicano", "La cucaracha | Canción popular",
+        "Guantanamera | Clásico cubano", "Aserejé | Las Ketchup", "Thriller | Michael Jackson", "Single Ladies | Beyoncé",
+        "We Will Rock You | Queen", "Tití me preguntó | Bad Bunny", "Mi gente | J Balvin", "Bailando | Enrique Iglesias"
+      ],
+      "romantico": [
+        "Obsesión | Aventura", "Bachata rosa | Juan Luis Guerra", "Darte un beso | Prince Royce",
+        "Corazón sin cara | Prince Royce", "Como la flor | Selena", "Amor prohibido | Selena",
+        "Si no te hubieras ido | Marco Antonio Solís", "La incondicional | Luis Miguel",
+        "Mi historia entre tus dedos | Gianluca Grignani", "Eres | Café Tacvba", "Rayando el sol | Maná",
+        "Contigo aprendí | Armando Manzanero", "Sabor a mí | Álvaro Carrillo", "Bésame mucho | Consuelo Velázquez",
+        "Cuando me enamoro | Enrique Iglesias y Juan Luis Guerra", "Vivo por ella | Andrea Bocelli",
+        "My Heart Will Go On | Céline Dion", "Perfect | Ed Sheeran", "Stand by Me | Ben E. King",
+        "Tu cárcel | Los Bukis", "Torero | Chayanne", "Querida | Juan Gabriel"
+      ],
+      "picante": [
+        "Propuesta indecente | Romeo Santos", "Burbujas de amor | Juan Luis Guerra", "Labios compartidos | Maná",
+        "Ven, devórame otra vez | Lalo Rodríguez", "Aquel viejo motel | David Pabón", "Desnúdate, mujer | Frankie Ruiz",
+        "Eres mía | Romeo Santos", "La tortura | Shakira y Alejandro Sanz", "Chantaje | Shakira y Maluma",
+        "Cama y mesa | Roberto Carlos", "Atrévete-te-te | Calle 13", "Mi cama | Karol G", "Dura | Daddy Yankee",
+        "Rakata | Wisin & Yandel", "Safaera | Bad Bunny", "Sex Bomb | Tom Jones"
+      ]
+    },
+    "personajes": {
+      "suave": [
+        "Shakira", "Bad Bunny", "Celia Cruz", "Juan Luis Guerra", "Lionel Messi", "Cristiano Ronaldo", "Michael Jackson",
+        "Cantinflas", "El Chapulín Colorado", "La Chilindrina", "Don Ramón", "Frida Kahlo", "Charlie Chaplin",
+        "Mario Bros", "Batman", "Hulk", "Homero Simpson", "Pikachu", "Goku", "Pedro Martínez | Béisbol",
+        "David Ortiz, \"Big Papi\" | Béisbol", "Paolo Guerrero | Fútbol", "Johnny Ventura | Merengue",
+        "Gastón Acurio | Cocina peruana", "Elvis Presley", "Freddie Mercury", "Walter Mercado", "Don Francisco",
+        "Mr. Bean", "Albert Einstein", "Drácula", "La Llorona", "El Zorro", "Cleopatra", "El Grinch", "El Chupacabras",
+        "Superman", "Frankenstein", "Santa Claus", "Daddy Yankee", "El Pato Donald", "Darth Vader"
+      ],
+      "romantico": [
+        "Cupido", "Romeo Santos", "Luis Miguel", "Chayanne", "Pablo Neruda", "Selena", "Don Juan",
+        "Julieta en el balcón", "El príncipe azul", "Cenicienta", "Jack y Rose", "Shrek y Fiona", "José José",
+        "Homero y Morticia Addams", "Mickey y Minnie", "Blancanieves", "La Bella Durmiente", "Un mariachi enamorado",
+        "Juan Gabriel", "Cyrano de Bergerac"
+      ],
+      "picante": [
+        "James Bond", "Marilyn Monroe", "Casanova", "Gatúbela", "Jessica Rabbit", "Christian Grey", "Tarzán",
+        "Un stripper con mucha experiencia", "Una bailarina de cabaret", "Un bombero de calendario",
+        "El masajista más solicitado", "Aquaman sin camisa", "El jardinero de la telenovela",
+        "La villana seductora de la novela", "Hiedra Venenosa", "Un vampiro seductor"
+      ]
+    },
+    "situaciones": {
+      "suave": [
+        "Pisar un Lego descalzo", "Matar una cucaracha voladora", "Cambiar un pañal", "Pasear a un perro enorme",
+        "Quedarse sin papel higiénico", "Tomarse la selfie perfecta", "Estornudar sin poder parar",
+        "Comer espagueti con palitos", "Buscar las llaves que tienes en la mano", "Cortar cebolla y llorar",
+        "Armar un mueble sin instrucciones", "Aprender a manejar", "Pelear con el cajero automático",
+        "Subirse a una montaña rusa", "Cantar en la ducha", "Bañar a un gato", "Levantarse con un calambre",
+        "Entrar al mar con el agua helada", "Salir del gimnasio sin poder caminar", "Dormirse en el transporte público",
+        "Esconderse de un cobrador", "Pintarse las uñas con prisa", "Quemarse la lengua con la sopa",
+        "Doblar una sábana de elástico", "Hacer yoga por primera vez", "Pescar una bota vieja",
+        "Ver una película de terror a solas", "Caminar contra un huracán", "Hacer cola en el banco",
+        "Ponerse un pantalón que ya no cierra", "Mandar un audio de diez minutos", "Cargar todas las compras en un viaje",
+        "Jugar béisbol", "Tocar la batería", "Ordeñar una vaca", "Estar en ascensor con alguien que huele mal",
+        "Enhebrar una aguja", "Despertarse tarde para el trabajo", "Montar un toro mecánico", "Cambiar una llanta",
+        "Tener hipo en una misa", "Romper una piñata"
+      ],
+      "romantico": [
+        "Pedir matrimonio", "La primera cita", "Escribir una carta de amor", "Dar una serenata",
+        "Bailar pegaditos", "Cena a la luz de las velas", "Ver el atardecer en la playa", "El primer beso",
+        "Esperar un mensaje que no llega", "Caminar de la mano bajo la lluvia", "Conocer a los suegros",
+        "Llevar el desayuno a la cama", "Dormir de cucharita", "Robarse la cobija", "Celebrar un aniversario",
+        "Olvidar el aniversario", "Reconciliarse después de una pelea", "Bailar el vals de la boda",
+        "Lanzar el ramo de novia", "Reencontrarse en el aeropuerto", "Mirar las estrellas", "Compartir un helado"
+      ],
+      "picante": [
+        "Dar un masaje con aceite", "Bailar un striptease", "Desabrochar un brasier con una mano",
+        "Beso robado en el ascensor", "Coquetear en un bar", "Jugar a la botella", "Dejar un chupetón",
+        "Ducharse en pareja", "Escaparse de la fiesta para estar a solas", "Que los papás lleguen antes de tiempo",
+        "Mandar un mensaje atrevido al chat equivocado", "Vendarse los ojos", "Guerra de almohadas en ropa interior",
+        "Hacerse el dormido para no hacer nada", "Entrar al hotel con disimulo", "Perrear hasta abajo",
+        "Morderse el labio", "Comer fresas con chocolate en la cama"
+      ]
+    },
+    "latino": {
+      "suave": [
+        "Comer mangú con los tres golpes", "Pelear por el último tostón", "Ganar en dominó con capicúa",
+        "Esperar la guagua bajo el sol", "Montarse tres en un motoconcho", "¡Se fue la luz!", "¡Llegó la luz!",
+        "Un colmadón un domingo", "Cocinar un sancocho para veinte", "El diablo cojuelo | Carnaval dominicano",
+        "Jugar vitilla en la calle", "Comer ceviche demasiado picante", "Bailar marinera con pañuelo",
+        "Tomarse una foto con una llama", "Subir a Machu Picchu", "El cobrador de la combi", "Comer anticuchos",
+        "Pollo a la brasa con todas las cremas", "La danza de tijeras", "Tocar el cajón", "Tocar la güira",
+        "Bailar merengue", "Bailar huayno", "La abuela con la chancla", "Ponerse Vick VapoRub para todo",
+        "Comerse las doce uvas", "Correr con la maleta en Año Nuevo", "Cargar el tanque y bañarse con jarrito",
+        "Pelea de lucha libre mexicana", "Bailar tango", "Tomar mate", "Voltear una arepa", "Regatear en el mercado",
+        "Cantar rancheras con llanto", "El vals de los quince años", "Espantar mosquitos toda la noche",
+        "Gritar un gol en la final", "Pasarse un huevo contra el mal de ojo", "Despedirse durante una hora en la puerta",
+        "Guardar frijoles en el pote de helado", "Repartir el bizcocho de cumpleaños", "Vender helados en la playa"
+      ],
+      "romantico": [
+        "Bailar bachata bien pegados", "Serenata con mariachis", "Pasear por el Malecón de Santo Domingo",
+        "El Parque del Amor de Miraflores", "Presentar la pareja a toda la familia", "Dedicar una bachata en la radio",
+        "Compartir un coco frío en la playa", "Bailar un bolero", "Enamorarse en el Carnaval",
+        "Boda con hora loca", "Llorar con la telenovela", "Mandar flores al trabajo"
+      ],
+      "picante": [
+        "Tomar mamajuana y sentir el efecto", "Bailar dembow hasta el piso", "Perrear en la discoteca",
+        "Baile de la silla con pisco sour", "Tía preguntando \"¿y los hijos para cuándo?\"",
+        "Escaparse a una cabaña por horas", "Lanzar un piropo desde el balcón", "Bailar lambada",
+        "Amanecer en casa ajena", "Amores de carnaval"
+      ]
+    },
+    "refranes": {
+      "suave": [
+        "Camarón que se duerme se lo lleva la corriente", "Más vale pájaro en mano que cien volando",
+        "A caballo regalado no se le mira el diente", "Perro que ladra no muerde", "En boca cerrada no entran moscas",
+        "Cría cuervos y te sacarán los ojos", "El que madruga, Dios lo ayuda", "Ojos que no ven, corazón que no siente",
+        "Cuando el gato no está, los ratones bailan", "De tal palo, tal astilla", "Al mal tiempo, buena cara",
+        "El que se fue a Sevilla perdió su silla", "Agua que no has de beber, déjala correr",
+        "Aunque la mona se vista de seda, mona se queda", "Barriga llena, corazón contento",
+        "Dime con quién andas y te diré quién eres", "El que nace para tamal, del cielo le caen las hojas",
+        "En casa de herrero, cuchillo de palo", "No hay mal que por bien no venga", "Ojo por ojo, diente por diente",
+        "Buscarle la quinta pata al gato", "Matar dos pájaros de un tiro", "Meter la pata", "Estar en la luna",
+        "Tirar la casa por la ventana", "Ahogarse en un vaso de agua", "Dar gato por liebre",
+        "El que mucho abarca, poco aprieta", "Una manzana podrida daña a las demás", "Cada loco con su tema"
+      ],
+      "romantico": [
+        "Contigo, pan y cebolla", "El amor es ciego", "Media naranja", "Tener mariposas en el estómago",
+        "Un clavo saca a otro clavo", "Amor con amor se paga", "Más vale solo que mal acompañado",
+        "Quien bien te quiere te hará llorar", "Amor a primera vista", "Robarle el corazón a alguien",
+        "Nadie sabe lo que tiene hasta que lo pierde", "El que se casa, casa quiere"
+      ],
+      "picante": [
+        "Donde hubo fuego, cenizas quedan", "El que juega con fuego se quema", "Echar una cana al aire",
+        "A falta de pan, buenas son tortas", "Estar como agua para chocolate", "Comerse a alguien con los ojos",
+        "Caer en la tentación", "La carne es débil", "Se juntó el hambre con las ganas de comer",
+        "Amor de lejos, felices los cuatro"
+      ]
+    }
+  }
+}

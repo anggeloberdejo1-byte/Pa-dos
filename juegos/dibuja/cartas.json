@@ -1,0 +1,113 @@
+{
+  "_ayuda": [
+    "Para agregar palabras, escríbelas entre comillas dentro de la lista que corresponda y sepáralas con coma.",
+    "Elige cosas que se puedan dibujar con el dedo en un minuto."
+  ],
+  "categorias": [
+    { "id": "animales", "nombre": "Animales", "emoji": "🐙" },
+    { "id": "cosas", "nombre": "Cosas", "emoji": "☂️" },
+    { "id": "comida", "nombre": "Comida", "emoji": "🍕" },
+    { "id": "lugares", "nombre": "Lugares", "emoji": "🏝️" },
+    { "id": "escenas", "nombre": "Escenas", "emoji": "🎬" },
+    { "id": "latino", "nombre": "Sabor latino", "emoji": "🌴" }
+  ],
+  "cartas": {
+    "animales": {
+      "suave": [
+        "Pulpo", "Jirafa", "Elefante", "Tortuga", "Caracol", "Pingüino", "Murciélago", "Cangrejo", "Ballena", "Tiburón",
+        "Canguro", "Araña", "Mariposa", "Abeja", "Serpiente", "Cocodrilo", "Gallo", "Cerdo", "Conejo", "Ratón", "Búho",
+        "León", "Camello", "Medusa", "Dinosaurio", "Perro salchicha", "Pavo real", "Flamenco", "Erizo", "Mosquito"
+      ],
+      "romantico": [
+        "Cisnes formando un corazón", "Pareja de tórtolos", "Perros compartiendo espagueti", "Caballitos de mar enamorados",
+        "Pingüinos abrazados", "Gatos acurrucados", "Osito de peluche con corazón", "Luciérnagas en la noche"
+      ],
+      "picante": [
+        "Conejo de Playboy", "Pulpo dando masajes", "Gata en tacones", "Lobo enamorado aullando",
+        "Pavo real presumiendo", "Conejos muy ocupados", "Perro en la cama de la pareja", "Tigre con corbatín"
+      ]
+    },
+    "cosas": {
+      "suave": [
+        "Paraguas", "Bicicleta", "Tijeras", "Guitarra", "Lámpara", "Reloj de arena", "Cohete", "Llave", "Anteojos",
+        "Zapatilla deportiva", "Cepillo de dientes", "Escalera", "Semáforo", "Globo aerostático", "Cámara de fotos",
+        "Maleta", "Trompeta", "Micrófono", "Ventilador", "Licuadora", "Inodoro", "Audífonos", "Ancla", "Submarino",
+        "Helicóptero", "Paracaídas", "Martillo", "Vela", "Corona", "Control remoto"
+      ],
+      "romantico": [
+        "Anillo de compromiso", "Ramo de rosas", "Carta de amor", "Corazón roto", "Flecha de Cupido", "Vestido de novia",
+        "Candado con dos nombres", "Caja de chocolates", "Pastel de bodas", "Álbum de fotos", "Dos copas brindando", "Peluche gigante"
+      ],
+      "picante": [
+        "Esposas de peluche", "Tacones altos", "Bikini", "Liguero", "Calzoncillos de corazones", "Aceite de masaje",
+        "Jacuzzi con burbujas", "Antifaz", "Labios rojos", "Bata de seda", "Brasier en el piso", "Cama de agua"
+      ]
+    },
+    "comida": {
+      "suave": [
+        "Pizza", "Hamburguesa", "Helado de cono", "Piña", "Sandía", "Huevo frito", "Espagueti", "Sushi", "Palomitas de maíz",
+        "Dona", "Plátano", "Zanahoria", "Hot dog", "Queso con huecos", "Taza de café", "Paleta helada", "Uvas", "Aguacate",
+        "Galleta mordida", "Pastel de cumpleaños", "Papas fritas", "Maíz", "Hongo", "Cebolla", "Brocheta"
+      ],
+      "romantico": [
+        "Cena con velas", "Malteada con dos pajillas", "Desayuno en la cama", "Galleta en forma de corazón",
+        "Fondue de chocolate", "Picnic para dos", "Algodón de azúcar compartido", "Manzana de caramelo"
+      ],
+      "picante": [
+        "Fresas con crema", "Crema batida", "Cereza con su rabito", "Chile muy picante", "Shot de tequila",
+        "Sirope de chocolate", "Ostras", "Cóctel con sombrillita"
+      ]
+    },
+    "lugares": {
+      "suave": [
+        "Playa", "Volcán", "Castillo", "Isla desierta", "Aeropuerto", "Hospital", "Circo", "Iglesia", "Estadio de fútbol",
+        "Torre Eiffel", "Pirámides de Egipto", "Estatua de la Libertad", "Faro", "Cementerio", "Gimnasio", "Supermercado",
+        "Parque de diversiones", "Casa del árbol", "Puente colgante", "Desierto", "Cueva", "Acuario", "Escuela", "La Luna"
+      ],
+      "romantico": [
+        "Góndola en Venecia", "Playa al atardecer", "Cabaña con chimenea", "Rueda de la fortuna", "Banco del parque",
+        "Cine de dos asientos", "Mirador con estrellas", "Altar de bodas"
+      ],
+      "picante": [
+        "Motel", "Playa nudista", "Asiento trasero del carro", "Ducha para dos", "Discoteca", "Cama con pétalos",
+        "Balcón a medianoche", "Sauna"
+      ]
+    },
+    "escenas": {
+      "suave": [
+        "Resbalarse con una cáscara de plátano", "Pescar un zapato", "Sacar a pasear al perro", "Dormirse en el trabajo",
+        "Volar una cometa", "Ganarse la lotería", "Cortarse el pelo mal", "Perseguir el autobús", "Huir de un fantasma",
+        "Meter un gol", "Surfear una ola", "Día de lluvia", "Cambiar un bombillo", "Cepillarse los dientes",
+        "Montar a caballo", "Saltar la cuerda", "Extraterrestre de visita", "Muñeco de nieve", "Batalla de almohadas",
+        "Quedarse atrapado en el ascensor", "Robar un banco", "Buscar un tesoro", "Tocar el piano", "Escalar una montaña"
+      ],
+      "romantico": [
+        "Beso bajo la lluvia", "Pedir matrimonio de rodillas", "Serenata en el balcón", "Bailar un vals",
+        "Caminar de la mano", "Abrazo en el aeropuerto", "Dormir de cucharita", "Nuestra primera cita",
+        "Nombres tallados en un árbol", "Lanzar el ramo", "Recién casados en su carro", "Robarse la cobija"
+      ],
+      "picante": [
+        "Masaje en la espalda", "Baile en el tubo", "Beso en el cuello", "Nadar sin ropa", "Ropa tirada en la escalera",
+        "Jugar a la botella", "Perrear en la pista", "Amante escondido en el clóset", "Marca de beso en la camisa",
+        "Esconder un chupetón", "Baño de burbujas en pareja", "Guiñar el ojo"
+      ]
+    },
+    "latino": {
+      "suave": [
+        "Tostones", "Motoconcho", "Guagua llena", "Mesa de dominó", "Palmera con cocos", "Maracas", "Güira", "Tambora",
+        "Cajón peruano", "Llama con gorrito", "Machu Picchu", "Ceviche", "Cuy", "Líneas de Nazca", "Piñata",
+        "Sombrero de mariachi", "Taco", "Luchador enmascarado", "Chancla voladora", "Ballena en Samaná",
+        "Pelota y bate", "Arepa", "Empanada", "Hamaca", "Diablo cojuelo", "Cristo Redentor", "Canal de Panamá",
+        "Sancocho en leña", "Pollo a la brasa", "Caballito de totora"
+      ],
+      "romantico": [
+        "Bailar bachata", "Serenata con mariachis", "Atardecer en el Malecón", "Coco con dos pajillas",
+        "Escultura El Beso de Miraflores", "Hamaca para dos", "Bailar tango", "Guitarra y luna llena"
+      ],
+      "picante": [
+        "Botella de mamajuana", "Bailar lambada", "Pisco sour a media luz", "Perreo intenso",
+        "Suegra tocando la puerta", "Tanga en el Carnaval", "Cabaña con cochera", "Vecina chismosa en la ventana"
+      ]
+    }
+  }
+}

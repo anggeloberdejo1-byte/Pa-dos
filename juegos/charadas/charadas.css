@@ -1,0 +1,12 @@
+/* Estilos propios de Charadas */
+.turno-mesa { flex: 1; display: grid; min-height: 0; }
+.turno-mesa > * { grid-area: 1 / 1; }
+.turno-pases { font-size: .9375rem; font-weight: 500; }
+.charadas-ayuda { text-align: center; margin-bottom: -8px; }
+.jugadas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.jugada { width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px 8px 16px; text-align: left; line-height: 1.15; border: 0; border-radius: 18px; background: var(--superficie); color: var(--texto-suave); }
+.jugada-nota { display: block; font-size: .9375rem; }
+.jugada-marca { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--borde); font-weight: 800; }
+.jugada[aria-pressed='true'] { color: var(--texto); font-weight: 800; }
+.jugada[aria-pressed='true'] .jugada-marca { background: var(--lima); border-color: var(--lima); color: var(--tinta); }
+.jugada[aria-pressed='true'] .jugada-marca::before { content: '✓'; }
