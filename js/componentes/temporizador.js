@@ -7,7 +7,8 @@ import { sonido } from '../nucleo/sonido.js';
  * crearTemporizador({ segundos, alTerminar, fondo })
  *  - alCambiar(fraccion): cada segundo, con lo que queda entre 1 y 0
  *  - fondo: elemento opcional que se "vacía" con el tiempo (variable CSS --queda).
- * Devuelve { elemento, iniciar, pausar, detener, corriendo }.
+ * Devuelve { elemento, iniciar, pausar, detener, ajustar, corriendo, restante }.
+ * ajustar(ms) lo pone en hora (con dos celulares manda el reloj del anfitrión).
  */
 export function crearTemporizador({ segundos, alTerminar, alCambiar, fondo }) {
   const numero = crear('span.reloj-numero', {}, String(segundos));
@@ -46,8 +47,15 @@ export function crearTemporizador({ segundos, alTerminar, alCambiar, fondo }) {
     restante = Math.max(0, limite - performance.now());
     detener();
   }
+  const queda = () => (intervalo ? Math.max(0, limite - performance.now()) : restante);
+  function ajustar(ms) {
+    if (Math.abs(ms - queda()) < 300) return; // diferencias que no se notan
+    restante = Math.min(ms, total);
+    limite = performance.now() + restante;
+    pintar();
+  }
   fondo?.style.setProperty('--queda', '1');
-  return { elemento, iniciar, pausar, detener, get corriendo() { return intervalo !== null; } };
+  return { elemento, iniciar, pausar, detener, ajustar, get corriendo() { return intervalo !== null; }, get restante() { return queda(); } };
 }
 
 /** Cuenta 3-2-1-¡Ya! a pantalla completa. Devuelve { promesa, cancelar }. */

@@ -31,7 +31,8 @@ Los premios del final están en `juegos/premios.json` y los comparten todos los 
 ## Dos celulares
 - `js/nucleo/red.js` — conexión directa entre los teléfonos a partir del código
 - `js/pantallas/dos.js` — sala, turnos y pantallas (manda quien creó la sala)
-- `js/dos/juegos.js` — reglas de cada juego; para sumar uno, agregarlo a esa lista
+- `js/dos/juegos.js` — los juegos de responder a la vez y la lista del menú; para sumar uno, agregarlo a esa lista
+- `js/dos/vivos.js` — los que se juegan en vivo (Dibuja, Reflejos, Memoria, Palabra prohibida y Piropos)
 
 Usa servicios públicos ajenos: PeerJS para presentar los teléfonos, y Google y Cloudflare para que se encuentren. Si cambian los mensajes entre teléfonos, subir `PROTOCOLO` en `dos.js`.
 

@@ -17,7 +17,7 @@ import { crearEscenario, cargarContenido, cartasElegidas, nodosConfiguracion, pr
 import { JUEGOS } from '../../juegos/catalogo.js';
 import { JUEGOS_DOS } from '../dos/juegos.js';
 
-const PROTOCOLO = 1; // subir si cambia el formato de los mensajes
+const PROTOCOLO = 2; // subir si cambia el formato de los mensajes
 const ERRORES = {
   servicio: 'No pude conectarme. Revisa que tengas internet e inténtalo otra vez.',
   'no-existe': 'No encontré esa sala. Revisa el código y que tu pareja siga con la sala abierta.',
@@ -42,6 +42,11 @@ export function dos(contenedor) {
   let mazo = null, ronda = null, respuestas = [null, null];
   // Última jugada de este celular, por si se perdió en un corte.
   let jugada = null;
+  // Juegos en vivo: toques del invitado que el anfitrión aún no confirma.
+  let cola = [], numeroToque = 0, ultimoToque = 0, recienConectado = false;
+  let relojVivo = null, esperaMesa = null;
+  let alDirecto = null, alReconectar = null; // los usa la pantalla puesta (dibujo en vivo)
+  let recuerdos = {}, partidaRecuerdos = null; // cosas de esta partida que se quedan en este celular
 
   const escenario = crearEscenario({
     contenedor, enCurso: () => sala !== null && est !== null, alAbandonar: salirDeSala,
@@ -116,7 +121,9 @@ export function dos(contenedor) {
       alEstado(estado, motivo) {
         if (!mia() || antes(estado, motivo)) return;
         corte.hidden = estado !== 'perdido';
+        if (estado === 'perdido') relojVivo?.pausar();
         if (estado === 'conectado') {
+          recienConectado = true;
           if (!est) sonido.ganar();
           if (!anfitrion) sala.enviar({ t: 'hola', v: PROTOCOLO, nombre: locales[yoLocal].nombre, avatar: locales[yoLocal].avatar });
         } else if (estado === 'error') terminarSala(ERRORES[motivo]);
@@ -126,7 +133,10 @@ export function dos(contenedor) {
   }
   function terminarSala(aviso) {
     sala?.cerrar();
+    soltarVivo();
     sala = est = pintado = alActualizar = jugada = null;
+    cola = [];
+    numeroToque = ultimoToque = 0;
     corte.hidden = true;
     permitirApagar();
     entrada(aviso);
@@ -146,9 +156,35 @@ export function dos(contenedor) {
         const otro = { nombre: String(m.nombre).slice(0, 14) || 'Tu pareja', avatar: String(m.avatar).slice(0, 8) };
         if (est) est.jugadores[1] = otro;
         else est = { n: 0, fase: 'sala', jugadores: [locales[yoLocal], otro], listos: [false, false] };
+        relojVivo?.iniciar(); // se había detenido con el corte
         publicar();
-      } else if (est) actuar(1, m);
-    } else if (m.t === 'estado') { est = m.est; pintar(); reenviar(); }
+        alReconectar?.();
+      } else if (m.t === 'directo') directo(m);
+      else if (est) {
+        if (m.t === 'vivo') { if (m.k <= ultimoToque) return; ultimoToque = m.k; }
+        actuar(1, m);
+      }
+    } else if (m.t === 'directo') directo(m);
+    else if (m.t === 'estado') {
+      est = m.est;
+      cola = cola.filter((c) => c.k > m.k);
+      pintar();
+      if (relojVivo && est.v?.queda) { relojVivo.ajustar(est.v.queda); relojVivo.iniciar(); }
+      reenviar();
+      if (recienConectado) { recienConectado = false; cola.forEach((c) => sala.enviar(c)); alReconectar?.(); }
+    }
+  }
+  const mismaPantalla = (m) => est && m.n === est.n && m.ronda === est.ronda && m.fase === est.fase && m.paso === est.v?.paso;
+  const dondeVoy = () => ({ n: est.n, ronda: est.ronda, fase: est.fase, paso: est.v?.paso });
+  /** Mensajes rápidos que no pasan por la copia de la partida (los trazos del dibujo). */
+  function directo(m) { if (mismaPantalla(m)) alDirecto?.(m.e); }
+  /** Toque en un juego en vivo: puede haber varios por pantalla. */
+  function tocarVivo(accion) {
+    const m = { ...accion, t: 'vivo', ...dondeVoy() };
+    if (anfitrion) { actuar(0, m); return; }
+    m.k = ++numeroToque;
+    cola.push(m);
+    sala.enviar(m);
   }
   /** Manda una jugada propia: el anfitrión la aplica aquí; el invitado la envía. */
   function jugar(accion) {
@@ -163,11 +199,41 @@ export function dos(contenedor) {
   const jugue = () => est.listos[yo] || Boolean(jugada && jugada.n === est.n && jugada.ronda === est.ronda && jugada.fase === est.fase);
 
   // ---------- Partida (solo el anfitrión) ----------
-  function publicar() { sala.enviar({ t: 'estado', est }); pintar(); }
+  const clave = () => `${est.n}.${est.fase}.${est.ronda}.${est.v?.paso ?? ''}`;
+  const esUltima = () => juegoDe(est.juego).terminado?.(est) ?? est.ronda + 1 >= est.total;
+  function publicar() {
+    if (est.v) est.v.queda = relojVivo && clave() === pintado ? relojVivo.restante : null;
+    sala.enviar({ t: 'estado', est, k: ultimoToque });
+    pintar();
+  }
+  /** Lo que necesitan los juegos en vivo para decidir (ver dos/vivos.js). */
+  const mesa = {
+    get est() { return est; },
+    get v() { return est.v; },
+    get config() { return config; },
+    get contenido() { return contenido; },
+    sacar: () => mazo.sacar(),
+    fraccion: () => (relojVivo ? relojVivo.restante / (est.segundos * 1000) : 0),
+    terminarRonda() { est.fase = 'resultado'; est.listos = [false, false]; },
+    terminarPartida() { Object.assign(est, { fase: 'final', azar: [Math.random(), Math.random()] }); },
+    despues(ms, f) { clearTimeout(esperaMesa); esperaMesa = setTimeout(() => { f(); publicar(); }, ms); },
+  };
+  function soltarVivo() {
+    relojVivo?.detener();
+    relojVivo = alDirecto = alReconectar = null;
+    clearTimeout(esperaMesa);
+  }
 
   function actuar(quien, m) {
     if (m.n !== est.n || m.fase !== est.fase || m.ronda !== est.ronda) return; // llegó tarde
-    if (m.t === 'sala') { est = { ...est, n: est.n + 1, fase: 'sala', juego: null, listos: [false, false] }; publicar(); return; }
+    if (m.t === 'sala') { est = { n: est.n + 1, fase: 'sala', jugadores: est.jugadores, listos: [false, false] }; publicar(); return; }
+    if (m.t === 'vivo') {
+      const { vivo } = juegoDe(est.juego) ?? {};
+      if (!vivo || m.paso !== est.v?.paso || (est.fase !== 'vivo' && est.fase !== 'resultado')) return;
+      vivo.accion(mesa, quien, m);
+      publicar();
+      return;
+    }
     if (m.t === 'revancha' && est.fase === 'final') { empezar(); return; }
     if (est.listos[quien]) return;
     if (m.t === 'respuesta' && est.fase === 'pregunta') {
@@ -184,11 +250,12 @@ export function dos(contenedor) {
     if (est.fase === 'pregunta') {
       juego.puntuar(ronda, respuestas, est.puntos);
       Object.assign(est, { fase: 'resultado', carta: ronda, respuestas });
-    } else if (est.fase === 'resultado' && est.ronda + 1 >= est.total) {
-      Object.assign(est, { fase: 'final', azar: [Math.random(), Math.random()] });
+    } else if (est.fase === 'resultado' && esUltima()) {
+      mesa.terminarPartida();
     } else {
       if (est.fase === 'resultado') est.ronda++;
-      ronda = juego.crearRonda(mazo.sacar(), est.ronda);
+      if (juego.vivo) { est.fase = 'vivo'; est.v = juego.vivo.iniciar(mesa); return; }
+      ronda = juego.crearRonda(mazo.sacar(), est.ronda, est.jugadores);
       respuestas = [null, null];
       const { secreto, ...carta } = ronda;
       Object.assign(est, { fase: 'pregunta', carta, respuestas: null });
@@ -196,10 +263,13 @@ export function dos(contenedor) {
   }
   let config = null;
   function empezar(juego = juegoDe(est.juego)) {
-    mazo = crearMazo(juego.id, cartasElegidas(contenido.cartas, config));
+    const cartas = cartasElegidas(contenido.cartas, config);
+    mazo = crearMazo(juego.id, cartas);
+    juego.preparar?.(mesa);
     est = {
       n: est.n + 1, jugadores: est.jugadores, listos: [false, false], juego: juego.id, fase: 'previa', ronda: 0,
-      total: juego.total(config), puntos: [0, 0], segundos: config.segundos ?? null, niveles: config.niveles,
+      total: juego.total(config, cartas), puntos: juego.puntosIniciales?.(config) ?? [0, 0], segundos: config.segundos ?? null,
+      niveles: config.niveles, config: { ...config }, primero: Math.random() < 0.5 ? 0 : 1,
     };
     publicar();
   }
@@ -214,7 +284,7 @@ export function dos(contenedor) {
         config = { ...configInicial, ...leer(`config.${id}`, {}) };
         escenario.fase(...nodosConfiguracion({
           ...opciones, ficha: { ...fichaDe(juego.id), id }, contenido, config, reglas: [juego.explica],
-          necesita: juego.total, alEmpezar: () => empezar(juego),
+          necesita: juego.necesita ?? juego.total, alEmpezar: () => empezar(juego),
         }));
         escenario.volver = () => { pintado = null; pintar(); };
       },
@@ -225,28 +295,63 @@ export function dos(contenedor) {
   /** En cada celular, los nombres van en el orden en que están guardados ahí. */
   const enOrden = (par) => (yoLocal === yo ? par : [par[1], par[0]]);
   const otroNombre = () => est.jugadores[1 - yo].nombre;
-  const puntaje = () => (juegoDe(est.juego).modo === 'duelo'
-    ? crearPuntaje({ jugadores: enOrden(est.jugadores), puntos: enOrden(est.puntos) })
+  const lado = (quien) => (yoLocal === yo ? quien : 1 - quien);
+  const barraRonda = (extra) => crearBarra(juegoDe(est.juego).conteo?.(est) ?? `${est.ronda + 1} de ${est.total}`, { casa: true, extra });
+  const puntaje = (activo) => (juegoDe(est.juego).modo === 'duelo'
+    ? crearPuntaje({ jugadores: enOrden(est.jugadores), puntos: enOrden(est.puntos), activo: activo === undefined ? null : lado(activo) })
     : crear('p.turno-de', {}, `Van ${est.puntos[0]} ${juegoDe(est.juego).unidad[est.puntos[0] === 1 ? 0 : 1]}`));
 
   function pintar() {
-    const clave = `${est.n}.${est.fase}.${est.ronda}`;
-    if (clave === pintado) { alActualizar?.(); return; }
-    pintado = clave;
+    if (clave() === pintado) { alActualizar?.(); return; }
+    pintado = clave();
     alActualizar = null;
+    // Primero se cierra la pantalla anterior: ahí se guarda el dibujo terminado.
+    escenario.limpiar?.();
+    escenario.limpiar = null;
+    soltarVivo();
+    if (partidaRecuerdos !== est.n) { partidaRecuerdos = est.n; recuerdos = {}; }
     contenedor.style.setProperty('--color', est.juego ? fichaDe(est.juego).color : '#6fe0d0');
-    ({ sala: verSala, previa: verPrevia, pregunta: verPregunta, resultado: verResultado, final: verFinal })[est.fase]();
+    ({ sala: verSala, previa: verPrevia, pregunta: verPregunta, resultado: verResultado, vivo: () => juegoDe(est.juego).ver[est.v.paso](ctx), final: verFinal })[est.fase]();
   }
+  /** Lo que usan las pantallas de los juegos en vivo (ver dos/vivos.js). */
+  const ctx = {
+    escenario,
+    fase: (...nodos) => escenario.fase(...nodos),
+    get est() { return est; },
+    get v() { return est.v; },
+    get yo() { return yo; },
+    get otro() { return otroNombre(); },
+    get memoria() { return recuerdos; },
+    nombre: (quien) => est.jugadores[quien].nombre,
+    lado, puntaje, botonListo,
+    barra: () => barraRonda(),
+    enviar: tocarVivo,
+    directo: (e) => sala?.enviar({ t: 'directo', e, ...dondeVoy() }),
+    reloj(fondo) {
+      relojVivo = crearTemporizador({
+        segundos: est.segundos, fondo,
+        alTerminar: () => { if (anfitrion) { juegoDe(est.juego).vivo.tiempo(mesa); publicar(); } },
+      });
+      return relojVivo;
+    },
+    refrescarListo: () => refrescarListo?.(),
+    set alActualizar(f) { alActualizar = f; },
+    get alActualizar() { return alActualizar; },
+    set alDirecto(f) { alDirecto = f; },
+    set alReconectar(f) { alReconectar = f; },
+  };
 
   /** Botón que espera a que los dos lo toquen. */
-  function botonListo(texto) {
+  let refrescarListo = null;
+  function botonListo(normal = 'Siguiente') {
+    const texto = est.fase === 'resultado' && esUltima() ? 'Ver el final' : normal;
     const boton = crear('button.boton.boton-principal', { type: 'button', onclick: () => { sonido.toque(); jugar({ t: 'seguir' }); } });
     const refrescar = () => {
       const ya = jugue();
       boton.disabled = ya;
       boton.textContent = ya ? `Esperando a ${otroNombre()}…` : est.listos[1 - yo] ? `${texto} (${otroNombre()} ya está)` : texto;
     };
-    alActualizar = refrescar;
+    alActualizar = refrescarListo = refrescar;
     refrescar();
     return crear('div.al-fondo', {}, boton);
   }
@@ -300,7 +405,8 @@ export function dos(contenedor) {
     alActualizar = refrescar;
     refrescar();
     escenario.fase(
-      crearBarra(`${est.ronda + 1} de ${est.total}`, { casa: true, extra: reloj && crear('div.reloj-barra', {}, reloj.elemento) }),
+      barraRonda(reloj && crear('div.reloj-barra', {}, reloj.elemento)),
+      juego.puntajeSiempre && puntaje(),
       carta.categoria && crear('p.turno-de', {}, carta.categoria),
       crear('p.enunciado', {}, carta.pregunta), estado,
       crear('div.respuestas.al-fondo', {}, botones));
@@ -310,12 +416,13 @@ export function dos(contenedor) {
 
   function verResultado() {
     const juego = juegoDe(est.juego);
+    if (juego.vivo) { juego.ver.resultado(ctx); return; }
     const { carta, respuestas: dadas, jugadores } = est;
     const buena = juego.correcta(carta, dadas);
-    const acerto = juego.modo === 'duelo' && carta.actor === undefined ? dadas[yo].valor === buena : dadas[0].valor === dadas[1].valor;
+    const acerto = juego.festeja ? juego.festeja(dadas) : juego.modo === 'duelo' && carta.actor === undefined ? dadas[yo].valor === buena : dadas[0].valor === dadas[1].valor;
     if (acerto) sonido.acierto(); else sonido.pasar();
     escenario.fase(
-      crearBarra(`${est.ronda + 1} de ${est.total}`, { casa: true }), puntaje(),
+      barraRonda(), puntaje(),
       crear('h1.titular.titular-corto', { role: 'status' }, juego.veredicto(carta, dadas, jugadores)),
       crear('p.enunciado', {}, carta.pregunta),
       crear('div.respuestas', {}, carta.opciones.map((texto, i) => {
@@ -324,7 +431,7 @@ export function dos(contenedor) {
           crear('span.crece', {}, texto),
           quienes.map((j) => crear('span.quien', { 'aria-label': `Lo eligió ${j.nombre}` }, j.avatar)));
       })),
-      botonListo(est.ronda + 1 >= est.total ? 'Ver el final' : 'Siguiente'));
+      botonListo());
   }
 
   async function verFinal() {
@@ -339,6 +446,7 @@ export function dos(contenedor) {
     const final = prepararFinal({
       ficha, jugadores: enOrden(est.jugadores), unidad: juego.unidad, premios: contenido.premios,
       partida: { puntos: enOrden(est.puntos), modo: juego.modo, rondas: est.total, segundos: est.segundos, niveles: est.niveles },
+      propio: juego.finalPropio?.(est), extra: juego.extraFinal?.(ctx),
       claveRecord: `dos.${ficha.id}.${est.total}`,
       elegir: (lista) => lista[Math.floor((numeros.shift() ?? 0) * lista.length)],
       alRevancha: () => jugar({ t: 'revancha' }),
@@ -355,6 +463,7 @@ export function dos(contenedor) {
       sala?.enviar?.({ t: 'adios' });
       sala?.cerrar?.();
       sala = null;
+      soltarVivo();
       corte.remove();
       permitirApagar();
       contenedor.style.removeProperty('--queda');

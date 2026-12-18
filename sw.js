@@ -3,7 +3,7 @@
 // en segundo plano. Un cambio publicado se ve la SEGUNDA vez que se abre la app.
 //
 // Al agregar un juego: suma sus archivos a ARCHIVOS y sube el número de VERSION.
-const VERSION = 9;
+const VERSION = 10;
 const PREFIJO = 'padedos-';
 const CACHE = `${PREFIJO}v${VERSION}`;
 
@@ -20,10 +20,10 @@ const ARCHIVOS = [
   'js/componentes/juego-rondas.js', 'js/componentes/mitades.js',
   'js/componentes/ruleta.js', 'js/componentes/selector.js', 'js/componentes/tapa.js', 'js/componentes/tarjeta.js',
   'js/componentes/temporizador.js',
-  'js/pantallas/bienvenida.js', 'js/pantallas/inicio.js', 'js/pantallas/marcador.js', 'js/pantallas/dos.js', 'js/dos/juegos.js',
+  'js/pantallas/bienvenida.js', 'js/pantallas/inicio.js', 'js/pantallas/marcador.js', 'js/pantallas/dos.js', 'js/dos/juegos.js', 'js/dos/vivos.js',
   'juegos/catalogo.js', 'juegos/premios.json',
   'juegos/charadas/charadas.js', 'juegos/charadas/propias.js', 'juegos/charadas/charadas.css', 'juegos/charadas/cartas.json',
-  'juegos/dibuja/dibuja.js', 'juegos/dibuja/dibuja.css', 'juegos/dibuja/cartas.json',
+  'juegos/dibuja/dibuja.js', 'juegos/dibuja/herramientas.js', 'juegos/dibuja/dibuja.css', 'juegos/dibuja/cartas.json',
   'juegos/tararea/tararea.js', 'juegos/tararea/cartas.json',
   'juegos/prohibida/prohibida.js', 'juegos/prohibida/prohibida.css', 'juegos/prohibida/cartas.json',
   'juegos/conoces/conoces.js', 'juegos/conoces/cartas.json',

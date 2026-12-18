@@ -275,3 +275,11 @@
 .titular-corto { text-align: center; font-size: clamp(1.8rem, 8.5vw, 2.6rem); }
 .reloj-barra { margin-left: auto; }
 .reloj-barra .reloj { font-size: 2.8rem; }
+.mensaje-vivo { display: grid; gap: 14px; justify-items: center; }
+.mensaje-vivo .buscando { font-size: min(4.2rem, 11dvh); }
+.toque { flex: 1; min-height: 240px; display: grid; place-items: center; padding: 20px; border: 0; border-radius: 34px; text-align: center; background: var(--de-jugador); color: var(--tinta); touch-action: none; user-select: none; -webkit-user-select: none; }
+.toque[data-estado='espera'] { background: #3d1a49; color: #fff6ec; }
+.toque[data-estado='ya'] { background: var(--lima); color: var(--tinta); }
+.palabra-recordar { text-align: center; font-size: 1.25rem; font-weight: 800; line-height: 1.1; }
+.marco-dibujo { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.marco-dibujo .lienzo { flex: none; cursor: default; }
