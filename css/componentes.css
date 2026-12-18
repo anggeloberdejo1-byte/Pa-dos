@@ -245,3 +245,11 @@
 .dedos { display: flex; gap: 6px; }
 .dedos span { width: 12px; height: 24px; border-radius: 6px; background: #22082e; transition: height .2s, opacity .2s; align-self: flex-end; }
 .dedos .abajo { height: 8px; opacity: .3; }
+
+/* Bloque para abrir algo propio del juego desde la configuración */
+.bloque-extra { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 10px 16px; border: 2px dashed var(--borde); border-radius: 20px; background: none; text-align: left; line-height: 1.2; }
+.bloque-extra > span:nth-child(2) { flex: 1; color: var(--texto-suave); }
+.bloque-extra strong { display: block; font-weight: 800; font-size: 1.125rem; color: var(--texto); }
+.bloque-extra .emoji { font-size: 1.8rem; }
+.semana-racha { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px; border-radius: 22px; background: var(--color); color: var(--tinta); font-weight: 800; line-height: 1.15; }
+.semana-racha strong { font-size: 2.2rem; line-height: 1; white-space: nowrap; }

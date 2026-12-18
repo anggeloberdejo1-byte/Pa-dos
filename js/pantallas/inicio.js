@@ -35,7 +35,7 @@ function botonTema() {
 }
 
 export function inicio(contenedor) {
-  const secciones = SECCIONES.map((s) => ({ ...s, juegos: s.juegos.filter((j) => j.cargar) })).filter((s) => s.juegos.length).map((s) => crear('section.seccion', {},
+  const secciones = SECCIONES.map((s) => crear('section.seccion', {},
     crear('h2', {}, emoji(s.emoji), s.nombre),
     crear('div.juegos', {}, s.juegos.map((j) => crear('button.juego-listo', {
       type: 'button', estilo: { '--color': j.color },

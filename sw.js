@@ -3,7 +3,7 @@
 // en segundo plano. Un cambio publicado se ve la SEGUNDA vez que se abre la app.
 //
 // Al agregar un juego: suma sus archivos a ARCHIVOS y sube el número de VERSION.
-const VERSION = 7;
+const VERSION = 8;
 const PREFIJO = 'padedos-';
 const CACHE = `${PREFIJO}v${VERSION}`;
 
@@ -35,6 +35,12 @@ const ARCHIVOS = [
   'juegos/dedo/dedo.js', 'juegos/dedo/cartas.json',
   'juegos/piropos/piropos.js', 'juegos/piropos/cartas.json',
   'juegos/ruleta/ruleta.js', 'juegos/ruleta/cartas.json',
+  'juegos/reflejos/reflejos.js', 'juegos/reflejos/reflejos.css', 'juegos/reflejos/cartas.json',
+  'juegos/memoria/memoria.js', 'juegos/memoria/fotos.js', 'juegos/memoria/memoria.css', 'juegos/memoria/cartas.json',
+  'juegos/trivia/trivia.js', 'juegos/trivia/trivia.css', 'juegos/trivia/cartas.json',
+  'juegos/citas/citas.js', 'juegos/citas/cartas.json',
+  'juegos/frasco/frasco.js', 'juegos/frasco/frasco.css', 'juegos/frasco/cartas.json',
+  'juegos/semana/semana.js', 'juegos/semana/cartas.json',
 ];
 
 self.addEventListener('install', (e) => {

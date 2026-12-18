@@ -1,8 +1,4 @@
 /* Estilos propios de Charadas */
-.propias-bloque { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 10px 16px; border: 2px dashed var(--borde); border-radius: 20px; background: none; text-align: left; line-height: 1.2; }
-.propias-bloque > span:nth-child(2) { flex: 1; color: var(--texto-suave); }
-.propias-bloque strong { display: block; font-weight: 800; font-size: 1.125rem; color: var(--texto); }
-.propias-bloque .emoji { font-size: 1.8rem; }
 .propias-forma { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; }
 .propias-forma .campo { margin: 0; min-width: 0; font-size: 1.125rem; min-height: 58px; }
 .propias-forma .boton { width: auto; padding: 8px 18px; }

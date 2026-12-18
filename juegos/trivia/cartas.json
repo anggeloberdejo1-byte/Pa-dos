@@ -1,0 +1,201 @@
+{
+  "_ayuda": [
+    "Formato: Pregunta | respuesta correcta | mala | mala | mala. La primera siempre es la correcta"
+  ],
+  "categorias": [
+    {
+      "id": "latino",
+      "nombre": "Latinoamérica",
+      "emoji": "🌎"
+    },
+    {
+      "id": "musica",
+      "nombre": "Música",
+      "emoji": "🎵"
+    },
+    {
+      "id": "cine",
+      "nombre": "Cine y televisión",
+      "emoji": "🎬"
+    },
+    {
+      "id": "ciencia",
+      "nombre": "Ciencia y naturaleza",
+      "emoji": "🔬"
+    },
+    {
+      "id": "mundo",
+      "nombre": "Mundo e historia",
+      "emoji": "🏛️"
+    },
+    {
+      "id": "deportes",
+      "nombre": "Deportes y juegos",
+      "emoji": "⚽"
+    },
+    {
+      "id": "comida",
+      "nombre": "Comida",
+      "emoji": "🍽️"
+    },
+    {
+      "id": "amor",
+      "nombre": "Amor y arte",
+      "emoji": "💘"
+    }
+  ],
+  "cartas": {
+    "latino": {
+      "suave": [
+        "¿Cuál es la capital de República Dominicana? | Santo Domingo | Santiago | Punta Cana | La Romana",
+        "¿Qué civilización construyó Machu Picchu? | Los incas | Los mayas | Los aztecas | Los mochicas",
+        "¿Cuál es el país más grande de Sudamérica? | Brasil | Argentina | Perú | Colombia",
+        "¿Qué lago comparten Perú y Bolivia? | Titicaca | Maracaibo | Nicaragua | Enriquillo",
+        "¿Qué isla comparten República Dominicana y Haití? | La Española | Jamaica | Cuba | Puerto Rico",
+        "¿Cuál es la montaña más alta del Caribe? | Pico Duarte | Pico Turquino | Blue Mountain | Cerro de Punta",
+        "¿Cuál es la moneda de Perú? | Sol | Peso | Bolívar | Quetzal",
+        "¿En qué país está el Salto Ángel? | Venezuela | Colombia | Brasil | Ecuador",
+        "¿Cuál es la capital de Colombia? | Bogotá | Medellín | Cali | Cartagena",
+        "¿A qué país pertenecen las islas Galápagos? | Ecuador | Perú | Chile | Costa Rica",
+        "¿Qué país sudamericano tiene costa en el Pacífico y en el Caribe? | Colombia | Venezuela | Perú | Chile",
+        "¿En qué país está la mayor parte del desierto de Atacama? | Chile | Bolivia | Argentina | Ecuador",
+        "¿Qué idioma es oficial en Paraguay junto al español? | Guaraní | Quechua | Náhuatl | Aimara",
+        "¿Quién fundó la ciudad de Lima? | Francisco Pizarro | Hernán Cortés | Cristóbal Colón | Simón Bolívar",
+        "¿Qué canal une los océanos Atlántico y Pacífico? | Canal de Panamá | Canal de Suez | Canal de Corinto | Canal de la Mancha"
+      ]
+    },
+    "musica": {
+      "suave": [
+        "¿En qué país nació la bachata? | República Dominicana | Cuba | Puerto Rico | Colombia",
+        "¿Quién canta \"Ojalá que llueva café\"? | Juan Luis Guerra | Wilfrido Vargas | Sergio Vargas | Johnny Ventura",
+        "¿A quién llaman la Reina de la Salsa? | Celia Cruz | La India | Gloria Estefan | Olga Tañón",
+        "¿De qué país es originario el cajón? | Perú | Cuba | España | Brasil",
+        "¿Para qué Mundial fue \"Waka Waka\" de Shakira? | Sudáfrica 2010 | Alemania 2006 | Brasil 2014 | Rusia 2018",
+        "¿Quién canta \"Despacito\" con Daddy Yankee? | Luis Fonsi | Ricky Martin | Chayanne | Enrique Iglesias",
+        "¿Cuántas cuerdas tiene una guitarra clásica? | 6 | 5 | 7 | 8",
+        "¿De qué grupo era la voz principal Romeo Santos? | Aventura | Xtreme | Grupo Manía | Los Hermanos Rosario",
+        "¿Quién escribió y canta \"Pedro Navaja\"? | Rubén Blades | Héctor Lavoe | Oscar D'León | Cheo Feliciano",
+        "¿De qué banda era cantante Freddie Mercury? | Queen | The Beatles | Pink Floyd | U2",
+        "¿Quién grabó el disco \"Thriller\"? | Michael Jackson | Prince | Stevie Wonder | Madonna",
+        "¿Qué baile nació en el Río de la Plata? | Tango | Samba | Cumbia | Joropo",
+        "¿Cuántas teclas tiene un piano moderno? | 88 | 66 | 78 | 100",
+        "¿Qué instrumento de metal tiene una vara que se desliza? | Trombón | Trompeta | Tuba | Corno",
+        "¿De dónde es Bad Bunny? | Puerto Rico | República Dominicana | Colombia | Panamá"
+      ]
+    },
+    "cine": {
+      "suave": [
+        "¿Quién dirigió \"Titanic\"? | James Cameron | Steven Spielberg | Ridley Scott | George Lucas",
+        "¿Cómo se llama el papá de Simba? | Mufasa | Scar | Rafiki | Zazú",
+        "¿En qué celebración ocurre la película \"Coco\"? | Día de Muertos | Navidad | Carnaval | Halloween",
+        "¿Cómo se llama el vaquero de \"Toy Story\"? | Woody | Buzz | Andy | Rex",
+        "¿Qué tipo de pez es Nemo? | Pez payaso | Pez globo | Pez cirujano | Pez espada",
+        "¿Quién creó \"El Chavo del 8\"? | Roberto Gómez Bolaños | Cantinflas | Eugenio Derbez | Ramón Valdés",
+        "¿Qué actor hizo de Iron Man en \"Los Vengadores\"? | Robert Downey Jr. | Chris Evans | Chris Hemsworth | Mark Ruffalo",
+        "¿De qué país es \"La casa de papel\"? | España | México | Argentina | Colombia",
+        "¿En qué ciudad viven Los Simpson? | Springfield | Quahog | South Park | Piedradura",
+        "¿De qué país es la versión original de \"Betty, la fea\"? | Colombia | México | Venezuela | Argentina",
+        "¿A qué colegio va Harry Potter? | Hogwarts | Narnia | Rivendel | Xavier",
+        "¿De qué color es la píldora que toma Neo en \"Matrix\"? | Roja | Azul | Verde | Blanca",
+        "¿En qué país está inspirada la película \"Encanto\"? | Colombia | México | Perú | Cuba",
+        "¿Cuál es el apellido de la familia de \"El padrino\"? | Corleone | Soprano | Montana | Gambino",
+        "¿A qué familia pertenece Merlina? | Los Addams | Los Monster | Los Picapiedra | Los Supersónicos"
+      ]
+    },
+    "ciencia": {
+      "suave": [
+        "¿Cuál es el planeta más grande del sistema solar? | Júpiter | Saturno | Neptuno | La Tierra",
+        "¿Qué gas es el más abundante en el aire? | Nitrógeno | Oxígeno | Dióxido de carbono | Helio",
+        "¿Cuántos huesos tiene un adulto? | 206 | 156 | 256 | 306",
+        "¿Cuál es el animal terrestre más rápido? | Guepardo | León | Caballo | Avestruz",
+        "¿Cuántos corazones tiene un pulpo? | 3 | 1 | 2 | 8",
+        "¿De qué metal es el símbolo químico Au? | Oro | Plata | Aluminio | Cobre",
+        "¿A cuál llaman el planeta rojo? | Marte | Venus | Mercurio | Júpiter",
+        "¿Cuál es el órgano más grande del cuerpo? | La piel | El hígado | El cerebro | El pulmón",
+        "¿Cuál es el único mamífero que vuela de verdad? | Murciélago | Ardilla voladora | Pingüino | Colibrí",
+        "¿Cuál es el animal más grande del mundo? | Ballena azul | Elefante africano | Tiburón ballena | Jirafa",
+        "¿Cuánto tarda la luz del Sol en llegar a la Tierra? | Unos 8 minutos | Unos 8 segundos | Unas 8 horas | Un día",
+        "¿A cuántos grados hierve el agua a nivel del mar? | 100 °C | 80 °C | 120 °C | 150 °C",
+        "¿Cuántas patas tiene una araña? | 8 | 6 | 10 | 12",
+        "¿Qué gas toman las plantas para la fotosíntesis? | Dióxido de carbono | Oxígeno | Nitrógeno | Hidrógeno",
+        "¿Qué estrella está más cerca de la Tierra? | El Sol | Sirio | La Estrella Polar | Betelgeuse"
+      ]
+    },
+    "mundo": {
+      "suave": [
+        "¿Cuál es la capital de Australia? | Canberra | Sídney | Melbourne | Perth",
+        "¿Cuál es el océano más grande? | Pacífico | Atlántico | Índico | Ártico",
+        "¿Qué país tiene forma de bota? | Italia | Grecia | Portugal | Croacia",
+        "¿En qué año llegó Colón a América? | 1492 | 1482 | 1512 | 1592",
+        "¿Quién fue la primera persona en pisar la Luna? | Neil Armstrong | Buzz Aldrin | Yuri Gagarin | John Glenn",
+        "¿Quién pintó la Mona Lisa? | Leonardo da Vinci | Miguel Ángel | Pablo Picasso | Vincent van Gogh",
+        "¿En qué continente está el desierto del Sahara? | África | Asia | Oceanía | América",
+        "¿Cuál es la capital de Japón? | Tokio | Kioto | Osaka | Seúl",
+        "¿Qué río atraviesa Egipto? | Nilo | Amazonas | Danubio | Ganges",
+        "¿En qué año cayó el Muro de Berlín? | 1989 | 1969 | 1979 | 1999",
+        "¿Cuál es la capital de Canadá? | Ottawa | Toronto | Montreal | Vancouver",
+        "¿En qué ciudad está el Coliseo? | Roma | Atenas | París | Madrid",
+        "¿En qué país están las pirámides de Guiza? | Egipto | México | Perú | Marruecos",
+        "¿Cuál es el país más pequeño del mundo? | Ciudad del Vaticano | Mónaco | San Marino | Malta",
+        "¿Cuál es el país más grande del mundo? | Rusia | China | Canadá | Estados Unidos"
+      ]
+    },
+    "deportes": {
+      "suave": [
+        "¿Cuántos jugadores pone en la cancha un equipo de fútbol? | 11 | 10 | 9 | 12",
+        "¿Quién ganó el Mundial de fútbol de 2022? | Argentina | Francia | Brasil | Croacia",
+        "¿Cuántos anillos tiene el símbolo olímpico? | 5 | 4 | 6 | 7",
+        "¿En qué superficie se juega Roland Garros? | Arcilla | Césped | Cemento | Arena",
+        "¿De qué país es Usain Bolt? | Jamaica | Trinidad y Tobago | Bahamas | Cuba",
+        "¿Cuántas entradas tiene un juego normal de béisbol? | 9 | 7 | 8 | 10",
+        "¿Qué país ha ganado más Mundiales de fútbol masculino? | Brasil | Alemania | Italia | Argentina",
+        "¿Cuántos kilómetros tiene un maratón, aproximadamente? | 42 | 21 | 30 | 50",
+        "¿Qué pieza del ajedrez se mueve en forma de L? | Caballo | Alfil | Torre | Reina",
+        "¿Cuántas fichas tiene un dominó de doble seis? | 28 | 21 | 24 | 36",
+        "¿De qué país era Pelé? | Brasil | Argentina | Uruguay | Portugal",
+        "¿Con qué equipo brilló el dominicano David Ortiz? | Boston Red Sox | New York Yankees | Chicago Cubs | Los Angeles Dodgers",
+        "¿En qué deporte ganó Michael Phelps sus medallas? | Natación | Atletismo | Ciclismo | Remo",
+        "¿Cuántos puntos vale una canasta de larga distancia? | 3 | 1 | 2 | 4",
+        "¿En qué deporte se usa la palabra \"jaque mate\"? | Ajedrez | Esgrima | Judo | Billar"
+      ]
+    },
+    "comida": {
+      "suave": [
+        "¿Qué fruta es la base del guacamole? | Aguacate | Mango | Papaya | Plátano",
+        "¿Con qué se hace el mangú? | Plátano verde | Yuca | Papa | Ñame",
+        "¿De qué país es el sushi? | Japón | China | Tailandia | Corea del Sur",
+        "¿De qué país es el mole poblano? | México | Perú | Guatemala | España",
+        "¿Qué licor lleva el mojito? | Ron | Tequila | Vodka | Ginebra",
+        "¿De qué país es la paella? | España | Italia | Portugal | Francia",
+        "¿De qué planta sale el chocolate? | Cacao | Café | Vainilla | Canela",
+        "¿Con qué se hace el hummus? | Garbanzos | Lentejas | Frijoles | Habas",
+        "¿De qué planta se hace el tequila? | Agave | Caña de azúcar | Maíz | Cebada",
+        "¿De qué país es el kimchi? | Corea | Japón | Vietnam | China",
+        "¿De qué isla es típico el mofongo? | Puerto Rico | Jamaica | Curazao | Aruba",
+        "¿Con qué se hace el tofu? | Soya | Arroz | Trigo | Coco",
+        "¿Qué cítrico se usa tradicionalmente en el ceviche peruano? | Limón | Mandarina | Toronja | Pomelo",
+        "¿De qué fruta se hace el vino tradicional? | Uva | Manzana | Cereza | Ciruela",
+        "¿Qué especia es la más cara del mundo? | Azafrán | Canela | Pimienta | Comino"
+      ]
+    },
+    "amor": {
+      "suave": [
+        "¿Qué día se celebra San Valentín? | 14 de febrero | 14 de marzo | 4 de febrero | 24 de febrero",
+        "¿Cómo se llama el dios romano del amor? | Cupido | Marte | Apolo | Neptuno",
+        "¿Quién escribió \"Romeo y Julieta\"? | William Shakespeare | Miguel de Cervantes | Pablo Neruda | Oscar Wilde",
+        "¿En qué ciudad ocurre \"Romeo y Julieta\"? | Verona | Venecia | Roma | Florencia",
+        "¿Cuántos años se cumplen en las bodas de oro? | 50 | 25 | 40 | 60",
+        "¿Cuántos años se cumplen en las bodas de plata? | 25 | 10 | 20 | 50",
+        "¿Cómo se llama la diosa griega del amor? | Afrodita | Atenea | Hera | Artemisa",
+        "¿Con qué pintor se casó Frida Kahlo? | Diego Rivera | Salvador Dalí | Fernando Botero | Rufino Tamayo",
+        "¿Quién escribió \"Cien años de soledad\"? | Gabriel García Márquez | Mario Vargas Llosa | Isabel Allende | Julio Cortázar",
+        "¿En qué país está el Taj Mahal, hecho por amor? | India | Turquía | Irán | Egipto",
+        "¿Quién pintó \"La noche estrellada\"? | Vincent van Gogh | Claude Monet | Pablo Picasso | Salvador Dalí",
+        "¿De qué país era el poeta Pablo Neruda? | Chile | Argentina | Perú | Uruguay",
+        "¿Cómo se dice \"te amo\" en italiano? | Ti amo | Je t'aime | Eu te amo | Ich liebe dich",
+        "¿Qué flor se deshoja diciendo \"me quiere, no me quiere\"? | Margarita | Rosa | Orquídea | Tulipán",
+        "¿En qué ciudad está la Torre Eiffel? | París | Londres | Bruselas | Berlín"
+      ]
+    }
+  }
+}

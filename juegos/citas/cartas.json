@@ -1,0 +1,137 @@
+{
+  "_ayuda": [
+    "Formato: Nombre corto (sale en la ruleta) | en qué consiste el plan"
+  ],
+  "categorias": [
+    {
+      "id": "casa",
+      "nombre": "En casa",
+      "emoji": "🏠"
+    },
+    {
+      "id": "afuera",
+      "nombre": "Afuera",
+      "emoji": "🌳"
+    }
+  ],
+  "cartas": {
+    "casa": {
+      "suave": [
+        "Noche de pizza | Hagan la masa juntos y que cada uno decore su mitad.",
+        "Cine en la sala | Apaguen las luces, hagan palomitas y elijan una película por turnos.",
+        "Torneo de juegos | Tres juegos de esta app. Quien pierda prepara el postre.",
+        "Karaoke casero | Cinco canciones cada uno, con micrófono de cepillo.",
+        "Cena a ciegas | Cada uno da de probar tres cosas al otro con los ojos tapados.",
+        "Fuerte de sábanas | Construyan un fuerte en la sala y cenen adentro.",
+        "Noche peruana | Preparen causa o ceviche y pongan música criolla.",
+        "Noche dominicana | Los tres golpes para cenar y merengue para bajar la comida.",
+        "Pintar juntos | Un lienzo o una cartulina para los dos. Sin reglas.",
+        "Receta nueva | Elijan un país al azar y cocinen algo de allí.",
+        "Álbum de recuerdos | Escojan veinte fotos y cuéntense la historia de cada una.",
+        "Picnic en el piso | Manta, cosas para picar y nada de mesa.",
+        "Maratón nostálgico | Vean los dibujos animados de cuando eran niños.",
+        "Noche de postres | Hagan dos postres distintos y califíquense.",
+        "Clase de baile | Busquen un paso nuevo y practíquenlo hasta que salga.",
+        "Noche de tacos | Pongan todo en la mesa y que cada uno arme el más loco.",
+        "Rompecabezas | Uno grande, con música de fondo y algo rico de beber.",
+        "Cápsula del tiempo | Guarden notas y objetos para abrir en un año.",
+        "Noche de misterio | Vean un caso sin resolver y apuesten quién fue.",
+        "Barbería casera | Háganse un cambio de look, aunque sea con gel.",
+        "Cata a ciegas | Prueben refrescos, jugos o chocolates y adivinen la marca."
+      ],
+      "romantico": [
+        "Cena con velas | Vístanse elegantes, aunque sea para comer pasta.",
+        "Cartas de amor | Escriban una cada uno y léanlas en voz alta.",
+        "Baile lento | Hagan una lista con sus diez canciones y bailen en la sala.",
+        "Spa en casa | Mascarillas, toallas tibias y masajes de manos.",
+        "Balcón y estrellas | Saquen cojines, apaguen el teléfono y miren el cielo.",
+        "Desayuno de hotel | Bandeja, flores y cama hasta mediodía.",
+        "Mapa de sueños | Escriban a dónde quieren viajar y elijan el primero.",
+        "Revivir la cita 1 | Recreen en casa su primera cita, con la misma comida si se puede.",
+        "Vino y preguntas | Abran algo rico y jueguen Preguntas para conversar.",
+        "Canción propia | Escriban juntos una canción sobre ustedes, aunque quede graciosa.",
+        "Noche sin pantallas | Teléfonos en una gaveta. Solo velas, música y ustedes.",
+        "Boda de mentira | Prométanse cosas tontas y cosas serias, con brindis.",
+        "Cocinar a 4 manos | Uno da órdenes y el otro cocina. Luego cambian.",
+        "Lectura en voz alta | Lean un cuento o un poema, un párrafo cada uno.",
+        "Museo de los dos | Expongan recuerdos por la casa y hagan de guías.",
+        "Cena por países | Elijan un país que sueñen visitar y cenen como allí."
+      ],
+      "picante": [
+        "Masajes con aceite | Quince minutos para cada uno, música suave y sin prisa.",
+        "Baño de burbujas | Velas, espuma y algo frío para tomar.",
+        "Póker de prendas | Quien pierde la mano se quita algo. Las medias cuentan.",
+        "Desconocidos | Finjan que se acaban de conocer en la sala y conquístense.",
+        "Fresas y chocolate | Derritan chocolate y ensúciense un poco las manos.",
+        "Pijama elegante | Cada uno se pone lo que más le gusta al otro.",
+        "Noche de retos | Jueguen Verdad o reto solo en nivel picante.",
+        "Baile privado | Una canción cada uno, con público de una sola persona.",
+        "Cena de camisa | Cenen usando solo una camisa larga del otro.",
+        "Deseos secretos | Escriban tres deseos cada uno, mézclenlos y saquen uno.",
+        "Besos por turnos | Cada uno elige dónde va el siguiente beso.",
+        "Hotel en casa | Sábanas limpias, luz baja y un cartel de no molestar.",
+        "Dados de besos | Un dado dice dónde y otro dice cuántos segundos."
+      ]
+    },
+    "afuera": {
+      "suave": [
+        "Ruta de helados | Prueben uno en dos heladerías distintas y elijan campeona.",
+        "Tarde de museo | Cada uno elige la obra que se llevaría a casa.",
+        "Mercado local | Compren cinco cosas que nunca han probado.",
+        "Picnic en el parque | Preparen todo juntos y lleven un juego.",
+        "Día de playa | Madruguen, lleven neverita y quédense hasta el atardecer.",
+        "Cine y crítica | Vean una película y luego califíquenla como expertos.",
+        "Turistas en casa | Recorran su propia ciudad como si fuera la primera vez.",
+        "Boliche o billar | Quien pierda paga las papas fritas.",
+        "Paseo en bici | Sin destino fijo y con una parada para merendar.",
+        "Ruta de comida | Entrada en un sitio, plato fuerte en otro y postre en otro.",
+        "Concierto local | Vayan a ver a un artista que no conozcan.",
+        "Tarde de librería | Elija cada uno un libro para el otro.",
+        "Parque de juegos | Suban a lo que más miedo les dé.",
+        "Senderismo | Busquen un mirador cercano y lleven meriendas.",
+        "Ver un partido | Aunque no sepan de deportes: griten como los demás.",
+        "Feria o festival | Busquen una feria cerca y prueben lo más raro.",
+        "Fotos por la calle | Háganse diez fotos en diez lugares de la ciudad.",
+        "Café nuevo | Vayan a uno que no conozcan y pidan lo que recomiende la casa.",
+        "Voluntariado | Ayuden juntos una mañana en una causa que les importe.",
+        "Tarde de acuario | Busquen el pez que más se parezca a cada uno.",
+        "Pista de patinaje | Agarrados de la mano, por si acaso.",
+        "Desafío de 10 | Vayan a una tienda y cómprense un regalo con poco dinero."
+      ],
+      "romantico": [
+        "Ver el atardecer | Lleguen una hora antes, con algo para picar y sin prisa.",
+        "Cena elegante | Vístanse como si fuera su aniversario.",
+        "Paseo nocturno | Caminen de la mano por la zona más bonita de la ciudad.",
+        "Ver el amanecer | Café en termo, manta y mucho sueño compartido.",
+        "Donde empezó todo | Vuelvan al lugar donde se conocieron.",
+        "Paseo en bote | Un lago, un río o el mar. Remar es opcional.",
+        "Noche de bolero | Busquen un lugar con música en vivo y bailen una.",
+        "Picnic de estrellas | Salgan de la ciudad y busquen cinco constelaciones.",
+        "Un día sin mapa | Tomen turnos para decidir: derecha, izquierda o parar.",
+        "Cena en azotea | Busquen un lugar alto con vista y pidan postre.",
+        "Pueblo cercano | Escojan uno que no conozcan y pasen el día allí.",
+        "Sesión de fotos | Elijan ropa que combine y háganse fotos como de boda.",
+        "Jardín botánico | Escojan una flor para el otro y digan por qué.",
+        "Cita sorpresa | Uno planea todo y el otro solo sabe la hora.",
+        "Carta al mar | Escriban un deseo en la arena y esperen la ola.",
+        "Tren sin prisa | Súbanse a uno y bájense donde les guste."
+      ],
+      "picante": [
+        "Escapada de hotel | Una noche fuera, aunque sea en su misma ciudad.",
+        "Discoteca | Bailen pegados hasta que les duelan los pies.",
+        "Cita a ciegas | Lleguen por separado y conquístense desde cero.",
+        "Cabaña y jacuzzi | Fin de semana sin señal y sin visitas.",
+        "Playa de noche | Luna, arena y besos. Lleven toalla.",
+        "Última fila | Cine, última fila y una película que no importe mucho.",
+        "Clase de bachata | Aprendan sensual y practiquen en casa.",
+        "Compras atrevidas | Cada uno escoge una prenda para que la use el otro.",
+        "Cena con secreto | Díganse al oído algo atrevido entre plato y plato.",
+        "Aguas termales | Busquen unas cerca o una piscina climatizada.",
+        "Coctel y coqueteo | Siéntense en la barra y coqueteen como extraños.",
+        "Viaje sorpresa | Uno hace la maleta del otro y no dice a dónde van.",
+        "Miradas sin tocar | Una cena entera sin tocarse. Luego, ya verán.",
+        "Ascensor y beso | Cena en un hotel bonito y beso obligatorio al subir."
+      ]
+    }
+  }
+}

@@ -59,7 +59,7 @@ export function pantallaPropias({ alTerminar }) {
 /** Bloque para la pantalla de configuración. */
 export function bloquePropias(alAbrir) {
   const n = leerPropias().length;
-  return crear('button.propias-bloque', { type: 'button', onclick: alAbrir },
+  return crear('button.bloque-extra', { type: 'button', onclick: alAbrir },
     emoji('💞'),
     crear('span', {}, crear('strong', {}, 'Nuestras cartas'),
       n ? `${n} ${n === 1 ? 'carta escrita' : 'cartas escritas'} por ustedes` : 'Escriban sus chistes internos y lugares'),

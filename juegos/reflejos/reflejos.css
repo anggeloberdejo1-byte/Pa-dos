@@ -1,0 +1,9 @@
+/* Estilos propios de Duelo de reflejos */
+.reflejos .mitad { cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; transition: none; }
+.reflejos-mensaje { font-size: 1.5rem; font-weight: 800; line-height: 1.15; text-wrap: balance; }
+.reflejos-mensaje.enorme { font-size: clamp(5rem, 17dvh, 8rem); line-height: 1; }
+.reflejos[data-estado='espera'] .mitad { background: #3d1a49; color: #fff6ec; }
+.reflejos[data-estado='ya'] .mitad { background: var(--lima); color: var(--tinta); }
+/* En la prueba del emoji no se avisa con color: hay que reconocerlo. */
+.reflejos[data-prueba='emoji'][data-estado='ya'] .mitad { background: #3d1a49; color: #fff6ec; }
+.reflejos[data-estado='fin'] .mitad:not(.gana) { background: color-mix(in srgb, var(--de-jugador), #22082e 55%); color: #fff6ec; }

@@ -1,5 +1,5 @@
 // Catálogo de juegos en el orden del menú.
-// Un juego aparece "jugable" cuando tiene `cargar`, que importa su módulo.
+// `cargar` importa el módulo del juego cuando se abre.
 // Cada módulo exporta por defecto una función (contenedor) => ciclo de pantalla
 // (ver js/nucleo/navegacion.js).
 export const SECCIONES = [
@@ -36,14 +36,20 @@ export const SECCIONES = [
   { nombre: 'Rápidos y competencia', emoji: '⚡', juegos: [
     { id: 'ruleta', nombre: 'Ruleta de retos', emoji: '🎡', color: '#b78bff',
       cargar: () => import('./ruleta/ruleta.js') },
-    { id: 'reflejos', nombre: 'Duelo de reflejos', emoji: '⚡', color: '#ffe14d' },
-    { id: 'memoria', nombre: 'Memoria de pareja', emoji: '🃏', color: '#7fd6ff' },
-    { id: 'trivia', nombre: 'Trivia', emoji: '🧠', color: '#ff9ecb' },
+    { id: 'reflejos', nombre: 'Duelo de reflejos', emoji: '⚡', color: '#ffe14d',
+      cargar: () => import('./reflejos/reflejos.js') },
+    { id: 'memoria', nombre: 'Memoria de pareja', emoji: '🃏', color: '#7fd6ff',
+      cargar: () => import('./memoria/memoria.js') },
+    { id: 'trivia', nombre: 'Trivia', emoji: '🧠', color: '#ff9ecb',
+      cargar: () => import('./trivia/trivia.js') },
   ] },
   { nombre: 'Planear juntos', emoji: '💡', juegos: [
-    { id: 'citas', nombre: 'Ruleta de citas', emoji: '🌃', color: '#9da2ff' },
-    { id: 'frasco', nombre: 'Frasco de deseos', emoji: '🫙', color: '#b8f23c' },
-    { id: 'semana', nombre: 'Retos de la semana', emoji: '📅', color: '#ffa26b' },
+    { id: 'citas', nombre: 'Ruleta de citas', emoji: '🌃', color: '#9da2ff',
+      cargar: () => import('./citas/citas.js') },
+    { id: 'frasco', nombre: 'Frasco de deseos', emoji: '🫙', color: '#b8f23c',
+      cargar: () => import('./frasco/frasco.js') },
+    { id: 'semana', nombre: 'Retos de la semana', emoji: '📅', color: '#ffa26b',
+      cargar: () => import('./semana/semana.js') },
   ] },
 ];
 export const JUEGOS = SECCIONES.flatMap((s) => s.juegos);

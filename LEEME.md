@@ -18,11 +18,18 @@ Abrir http://localhost:8080 (abrir `index.html` con doble clic no funciona: los 
 
 ## Editar cartas
 Abrir `juegos/<juego>/cartas.json` y agregar textos a la lista que corresponda.
+Arriba de cada archivo, `_ayuda` explica el formato (la barra `|` separa las partes de una carta).
 Los premios del final están en `juegos/premios.json` y los comparten todos los juegos.
+
+## Qué motor usa cada juego
+- Cartas contra reloj (`js/componentes/juego-cartas.js`): Charadas, Tararea, Palabra prohibida.
+- Por rondas (`js/componentes/juego-rondas.js`): Conoces, Probable, Prefieres, Preguntas, Verdad o reto, Yo nunca, Baja un dedo, Piropos, Ruleta de retos, Reflejos, Memoria, Trivia.
+- Pantalla partida en dos (`js/componentes/mitades.js`): Prefieres, Yo nunca, Baja un dedo, Reflejos.
+- Con flujo propio: Dibuja, Ruleta de citas, Frasco de deseos, Retos de la semana.
 
 ## Agregar un juego
 1. Crear `juegos/<juego>/` con su módulo, estilos y JSON.
-2. Añadir `cargar` y `lema` a su ficha en `juegos/catalogo.js`.
+2. Añadir `cargar` a su ficha en `juegos/catalogo.js`.
 3. Enlazar su CSS en `index.html`.
 4. Sumar los archivos a `ARCHIVOS` en `sw.js` y subir `VERSION`.
 

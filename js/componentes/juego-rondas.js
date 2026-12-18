@@ -36,7 +36,10 @@ export function crearJuegoDeRondas(contenedor, ficha, juego) {
 
   function configurar() {
     partida = null;
-    escenario.fase(...nodosConfiguracion({ ...juego, ficha, contenido, config, alEmpezar: () => iniciar() }));
+    escenario.fase(...nodosConfiguracion({
+      ...juego, ficha, contenido, config, alEmpezar: () => iniciar(),
+      nodoExtra: juego.nodoExtra && (() => juego.nodoExtra({ escenario, configurar })),
+    }));
   }
 
   function iniciar(primero = null) {

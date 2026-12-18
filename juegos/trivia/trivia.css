@@ -1,0 +1,11 @@
+/* Estilos propios de Trivia */
+.trivia { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+.trivia-categoria { display: flex; justify-content: center; gap: 8px; font-weight: 800; }
+.trivia .respuesta { --cara: var(--crema); --canto: rgb(34 8 46 / .5); color: var(--tinta); min-height: clamp(44px, 8dvh, 60px); padding-block: 4px; margin: 0; }
+.trivia .respuestas { gap: clamp(8px, 1.8dvh, 14px); padding-bottom: 6px; }
+.trivia .enunciado { font-size: clamp(1.25rem, 3.6dvh, 1.7rem); padding: 0; }
+.trivia .respuesta.bien { --cara: var(--lima); --canto: #5d8410; }
+.trivia .respuesta.mal { --cara: #ff6b5e; --canto: #93251c; }
+.trivia-pie { min-height: 104px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+.trivia-resultado { text-align: center; font-size: 1.375rem; font-weight: 800; line-height: 1.1; }
+.trivia-pie [hidden] { display: none; }

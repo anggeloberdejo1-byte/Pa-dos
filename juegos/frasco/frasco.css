@@ -1,0 +1,6 @@
+/* Estilos propios de Frasco de deseos */
+.frasco { width: min(58vw, 220px); margin: auto auto 0; }
+.frasco-tapa { height: 26px; margin: 0 12%; border-radius: 10px 10px 4px 4px; background: var(--amarillo); }
+.frasco-vidrio { height: min(62vw, 240px, 32dvh); padding: 14px; border: 6px solid var(--texto); border-radius: 28px 28px 44px 44px; background: color-mix(in srgb, var(--color), transparent 82%); display: flex; flex-wrap: wrap-reverse; align-content: flex-start; justify-content: center; gap: 6px; overflow: hidden; }
+.papelito { width: 22px; height: 22px; border-radius: 5px; background: var(--de-jugador); rotate: var(--giro); }
+.frasco-campo { font-family: inherit; min-height: 96px; resize: none; line-height: 1.25; }
