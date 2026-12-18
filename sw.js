@@ -3,7 +3,7 @@
 // en segundo plano. Un cambio publicado se ve la SEGUNDA vez que se abre la app.
 //
 // Al agregar un juego: suma sus archivos a ARCHIVOS y sube el número de VERSION.
-const VERSION = 6;
+const VERSION = 7;
 const PREFIJO = 'padedos-';
 const CACHE = `${PREFIJO}v${VERSION}`;
 
@@ -17,7 +17,7 @@ const ARCHIVOS = [
   'js/nucleo/pantalla-activa.js', 'js/nucleo/sonido.js',
   'js/componentes/barra.js', 'js/componentes/confeti.js', 'js/componentes/dialogo.js', 'js/componentes/puntaje.js',
   'js/componentes/lienzo.js', 'js/componentes/juego-cartas.js', 'js/componentes/frente.js', 'js/componentes/partida.js',
-  'js/componentes/juego-rondas.js', 'js/componentes/mitades.js', 'js/componentes/partida.js',
+  'js/componentes/juego-rondas.js', 'js/componentes/mitades.js',
   'js/componentes/ruleta.js', 'js/componentes/selector.js', 'js/componentes/tapa.js', 'js/componentes/tarjeta.js',
   'js/componentes/temporizador.js',
   'js/pantallas/bienvenida.js', 'js/pantallas/inicio.js', 'js/pantallas/marcador.js',
@@ -30,11 +30,17 @@ const ARCHIVOS = [
   'juegos/probable/probable.js', 'juegos/probable/cartas.json',
   'juegos/prefieres/prefieres.js', 'juegos/prefieres/cartas.json',
   'juegos/preguntas/preguntas.js', 'juegos/preguntas/cartas.json',
+  'juegos/verdad/verdad.js', 'juegos/verdad/cartas.json',
+  'juegos/yonunca/yonunca.js', 'juegos/yonunca/cartas.json',
+  'juegos/dedo/dedo.js', 'juegos/dedo/cartas.json',
+  'juegos/piropos/piropos.js', 'juegos/piropos/cartas.json',
+  'juegos/ruleta/ruleta.js', 'juegos/ruleta/cartas.json',
 ];
 
 self.addEventListener('install', (e) => {
+  // Set: con un archivo repetido, addAll rechaza la instalación completa.
   e.waitUntil(caches.open(CACHE)
-    .then((c) => c.addAll(ARCHIVOS.map((a) => new Request(a, { cache: 'reload' }))))
+    .then((c) => c.addAll([...new Set(ARCHIVOS)].map((a) => new Request(a, { cache: 'reload' }))))
     .then(() => self.skipWaiting()));
 });
 

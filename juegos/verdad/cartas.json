@@ -1,0 +1,143 @@
+{
+  "_ayuda": [
+    "Dos mazos: 'verdad' y 'reto'. Cada línea es una carta"
+  ],
+  "categorias": [
+    {
+      "id": "verdad",
+      "nombre": "Verdad",
+      "emoji": "🤫"
+    },
+    {
+      "id": "reto",
+      "nombre": "Reto",
+      "emoji": "🔥"
+    }
+  ],
+  "cartas": {
+    "verdad": {
+      "suave": [
+        "¿Cuál es la mentira más tonta que has dicho para no salir de casa?",
+        "¿Qué es lo más vergonzoso que te ha pasado en público?",
+        "¿Qué cosa tuya crees que yo no sé?",
+        "¿Cuál fue la última vez que lloraste y por qué?",
+        "¿Qué buscaste en internet que te daría pena mostrar?",
+        "¿A quién de mi familia le tienes más miedo?",
+        "¿Qué regalo mío no te gustó?",
+        "¿Qué comida mía finges disfrutar?",
+        "¿Cuál es tu hábito más raro cuando nadie te ve?",
+        "¿Has revisado mi teléfono alguna vez?",
+        "¿Qué canción vergonzosa te sabes completa?",
+        "¿Cuál fue tu peor nota en la escuela y qué dijiste en casa?",
+        "¿Qué famoso te gustaba cuando eras adolescente?",
+        "¿Qué es lo más caro que has roto sin confesarlo?",
+        "¿Cuál ha sido tu peor cita con otra persona?",
+        "¿Qué harías si fueras yo por un día?",
+        "¿Cuántos días has pasado sin bañarte?",
+        "¿Qué apodo te ponían en la escuela?",
+        "¿Qué cosa infantil sigues haciendo?",
+        "¿De qué te arrepientes de haber comprado?",
+        "¿Alguna vez culpaste a otro por un gas?",
+        "¿Qué opinaste de mí antes de conocerme bien?"
+      ],
+      "romantico": [
+        "¿En qué momento supiste que te gustaba?",
+        "¿Qué fue lo primero que le contaste de mí a un amigo?",
+        "¿Qué detalle mío guardas en secreto en el corazón?",
+        "¿Cuándo has sentido más celos por mí?",
+        "¿Qué te dio miedo al empezar esta relación?",
+        "¿Qué parte de nuestra historia contarías en una película?",
+        "¿Qué cosa hago que te hace sentir en paz?",
+        "¿Qué te gustaría que te dijera más seguido?",
+        "¿Cuál ha sido el mejor beso que nos hemos dado?",
+        "¿Qué foto mía te gusta más y por qué?",
+        "¿Qué sueño tuyo me incluye y no me lo has contado?",
+        "¿Qué fue lo más difícil que has tenido que perdonarme?",
+        "¿Qué te enamora de mí cuando no me doy cuenta?",
+        "¿Con qué canción piensas siempre en mí?",
+        "¿Cómo te gustaría que te sorprendiera en nuestro aniversario?",
+        "¿Qué fue lo más valiente que has hecho por amor?"
+      ],
+      "picante": [
+        "¿Qué ropa mía te distrae por completo?",
+        "¿Cuál es tu lugar favorito para que te besen?",
+        "¿Has soñado conmigo algo que no me contaste?",
+        "¿Qué fue lo más atrevido que has pensado en un lugar público?",
+        "¿Qué te parece más irresistible: mi voz, mi mirada o mis manos?",
+        "¿Cuál ha sido nuestro momento más apasionado?",
+        "¿Qué fantasía te atreverías a contarme hoy?",
+        "¿Qué te gustaría que hiciera más seguido cuando estamos a solas?",
+        "¿Alguna vez fingiste dormir para evitar una conversación… o algo más?",
+        "¿Cuál es el lugar más raro donde has dado un beso?",
+        "¿Qué mensaje atrevido has escrito y borrado antes de enviar?",
+        "¿Prefieres provocar o que te provoquen?",
+        "¿Qué parte de mi cuerpo miras cuando crees que no me doy cuenta?",
+        "¿Qué locura harías conmigo si nadie se enterara?",
+        "¿Qué te gustaría que pasara después de este juego?",
+        "¿Cuál es tu punto débil con los besos?"
+      ]
+    },
+    "reto": {
+      "suave": [
+        "Imita a tu pareja durante treinta segundos.",
+        "Baila sin música hasta que tu pareja se ría.",
+        "Habla con acento de telenovela hasta tu próximo turno.",
+        "Haz diez sentadillas contando en voz alta como entrenador.",
+        "Cuenta un chiste malo como si fuera el mejor del mundo.",
+        "Canta el coro de una canción de Juan Luis Guerra.",
+        "Haz una pasarela de modelo por toda la habitación.",
+        "Di un trabalenguas tres veces sin equivocarte.",
+        "Deja que tu pareja te peine como quiera.",
+        "Imita a un animal hasta que tu pareja lo adivine.",
+        "Vende una chancla como si fuera de lujo.",
+        "Camina como robot hasta la cocina y vuelve.",
+        "Narra lo que hace tu pareja como un partido de fútbol.",
+        "Quédate como estatua mientras tu pareja intenta hacerte reír.",
+        "Muestra la foto más fea que tengas en tu teléfono.",
+        "Habla sin cerrar la boca durante un minuto.",
+        "Ponte una prenda al revés hasta que termine el juego.",
+        "Haz tu mejor imitación de un famoso latino.",
+        "Come algo sin usar las manos.",
+        "Inventa un rap de cuatro líneas sobre tu suegra.",
+        "Aguanta un minuto sin parpadear… o lo más que puedas.",
+        "Actúa como si acabaras de ganar un Grammy."
+      ],
+      "romantico": [
+        "Mira a tu pareja a los ojos un minuto, sin hablar.",
+        "Dile tres cosas que amas y que nunca le has dicho.",
+        "Dale un beso en la frente, en la nariz y en cada mejilla.",
+        "Baila una canción lenta con tu pareja.",
+        "Escríbele con el dedo en la espalda un mensaje para que lo adivine.",
+        "Dedícale un brindis como si fuera su boda.",
+        "Declárale tu amor como en una telenovela.",
+        "Dale un abrazo que dure treinta segundos.",
+        "Recrea el momento en que se conocieron.",
+        "Invéntale un poema con su nombre.",
+        "Dale un masaje de manos durante un minuto.",
+        "Cántale al oído un pedacito de su canción.",
+        "Tómense una selfie que merezca marco.",
+        "Pídele matrimonio con lo primero que encuentres.",
+        "Haz una promesa pequeña que puedas cumplir esta semana.",
+        "Carga a tu pareja o baila con ella sobre tus pies."
+      ],
+      "picante": [
+        "Dale un beso en el cuello a tu pareja.",
+        "Quítate una prenda. Las medias cuentan.",
+        "Susúrrale al oído algo que te gustaría hacer esta noche.",
+        "Dale un masaje en los hombros durante dos minutos.",
+        "Bésalo o bésala como en el final de una película.",
+        "Baila pegadito con tu pareja durante una canción.",
+        "Deja que tu pareja elija dónde darte un beso.",
+        "Haz tu mejor mirada seductora sin reírte.",
+        "Recorre su brazo con besos, de la mano al hombro.",
+        "Véndale los ojos y dale tres besos donde no los espere.",
+        "Quítale una prenda a tu pareja usando una sola mano.",
+        "Siéntate en sus piernas hasta tu próximo turno.",
+        "Haz un baile sensual de veinte segundos.",
+        "Pásale un hielo por la espalda muy despacio.",
+        "Muérdele suavecito la oreja.",
+        "Estén a un centímetro de besarse durante veinte segundos, sin tocarse."
+      ]
+    }
+  }
+}

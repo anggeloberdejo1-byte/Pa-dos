@@ -1,0 +1,217 @@
+{
+  "_ayuda": [
+    "Cada categoría es un gajo de la ruleta. Cada línea es un reto"
+  ],
+  "categorias": [
+    {
+      "id": "baile",
+      "nombre": "Baile",
+      "emoji": "💃"
+    },
+    {
+      "id": "actua",
+      "nombre": "Actuación",
+      "emoji": "🎬"
+    },
+    {
+      "id": "habilidad",
+      "nombre": "Destreza",
+      "emoji": "🤹"
+    },
+    {
+      "id": "voz",
+      "nombre": "Voz y canto",
+      "emoji": "🎤"
+    },
+    {
+      "id": "carino",
+      "nombre": "Cariño",
+      "emoji": "💞"
+    },
+    {
+      "id": "risa",
+      "nombre": "Risa",
+      "emoji": "🤣"
+    },
+    {
+      "id": "mente",
+      "nombre": "Mente",
+      "emoji": "🧠"
+    },
+    {
+      "id": "sorpresa",
+      "nombre": "Sorpresa",
+      "emoji": "🎁"
+    }
+  ],
+  "cartas": {
+    "baile": {
+      "suave": [
+        "Baila merengue solo durante veinte segundos.",
+        "Inventa un paso de baile y ponle nombre.",
+        "Baila como tu tío en una boda.",
+        "Baila solo con los hombros. Nada más se puede mover.",
+        "Haz el robot hasta que tu pareja diga basta.",
+        "Baila una canción lenta a toda velocidad.",
+        "Enséñale a tu pareja un paso y que lo repita."
+      ],
+      "romantico": [
+        "Bailen un bolero imaginario de media vuelta cada uno.",
+        "Saca a bailar a tu pareja como en una película antigua.",
+        "Bailen abrazados mientras tarareas la canción."
+      ],
+      "picante": [
+        "Baila bachata pegadito durante treinta segundos.",
+        "Haz un baile sensual con una silla.",
+        "Perrea como si estuvieras en la discoteca."
+      ]
+    },
+    "actua": {
+      "suave": [
+        "Actúa como si te picara una hormiga dentro de la ropa.",
+        "Recibe un Óscar y da el discurso llorando.",
+        "Sé un mesero muy elegante y toma el pedido de tu pareja.",
+        "Imita a un bebé que no se quiere dormir.",
+        "Presenta el clima como en la televisión.",
+        "Haz de turista perdido y pregunta por la playa.",
+        "Muere dramáticamente en diez segundos."
+      ],
+      "romantico": [
+        "Actúa la escena en que Romeo llama a Julieta al balcón.",
+        "Reencuéntrate con tu pareja como en un aeropuerto.",
+        "Haz de galán o diva de telenovela y declárate."
+      ],
+      "picante": [
+        "Actúa como un desconocido que coquetea en un bar.",
+        "Haz de masajista profesional y ofrece tus servicios.",
+        "Intenta seducir a tu pareja vendiéndole un seguro."
+      ]
+    },
+    "habilidad": {
+      "suave": [
+        "Párate en un pie durante treinta segundos.",
+        "Tócate la nariz con la lengua, o inténtalo con dignidad.",
+        "Lanza una media enrollada a un vaso o zapato. Tienes tres intentos.",
+        "Camina con un libro en la cabeza hasta la puerta.",
+        "Escribe tu nombre con la mano contraria.",
+        "Da cinco aplausos por debajo de las piernas.",
+        "Dibuja una casa con los ojos cerrados."
+      ],
+      "romantico": [
+        "Haz un corazón de papel en un minuto.",
+        "Alimenta a tu pareja con los ojos cerrados.",
+        "Levanten un objeto entre los dos sin usar las manos."
+      ],
+      "picante": [
+        "Quítate una media sin usar las manos.",
+        "Desabrocha un botón de tu pareja con una sola mano.",
+        "Pasen una almohada de uno a otro sin usar las manos."
+      ]
+    },
+    "voz": {
+      "suave": [
+        "Canta cumpleaños feliz como ópera.",
+        "Di el abecedario al revés hasta donde llegues.",
+        "Habla susurrando hasta tu próximo turno.",
+        "Canta una canción cambiando todas las vocales por la i.",
+        "Imita tres sonidos de animales seguidos.",
+        "Narra tu desayuno como una final de fútbol.",
+        "Di \"tres tristes tigres\" rápido, cinco veces."
+      ],
+      "romantico": [
+        "Canta el coro de una canción que le guste a tu pareja.",
+        "Dedícale un mensaje como locutor de radio romántica.",
+        "Di \"te quiero\" en cinco tonos distintos."
+      ],
+      "picante": [
+        "Lee la etiqueta de un producto con voz sensual.",
+        "Susúrrale al oído un piropo atrevido.",
+        "Pide una pizza imaginaria con voz seductora."
+      ]
+    },
+    "carino": {
+      "suave": [
+        "Dile a tu pareja tres cosas que hace bien.",
+        "Hazle un peinado nuevo a tu pareja.",
+        "Choquen las manos de una forma secreta que inventen ahora.",
+        "Dale las gracias por algo que nunca le agradeciste.",
+        "Cuenta tu recuerdo más gracioso de los dos.",
+        "Sírvele algo de beber a tu pareja como en un hotel.",
+        "Haz reír a tu pareja en menos de treinta segundos."
+      ],
+      "romantico": [
+        "Dale un abrazo sin soltarte hasta contar veinte.",
+        "Dale cinco besos en cinco lugares distintos de la cara.",
+        "Dile qué pensaste la primera vez que le viste."
+      ],
+      "picante": [
+        "Dale un beso lento de diez segundos.",
+        "Dale un masaje en el cuello durante un minuto.",
+        "Bésale la mano y sube hasta el hombro."
+      ]
+    },
+    "risa": {
+      "suave": [
+        "Cuenta un chiste. Si nadie se ríe, cuenta otro.",
+        "Haz la cara más fea que puedas y sostenla diez segundos.",
+        "Habla como si tuvieras la boca llena de mangú.",
+        "Ríete como villano durante quince segundos.",
+        "Imita la forma de caminar de tu pareja.",
+        "Explica qué es un plátano como si fueras extraterrestre.",
+        "Sostén la mirada sin reírte durante treinta segundos."
+      ],
+      "romantico": [
+        "Declárate usando solo nombres de comida.",
+        "Inventa el apodo más cursi del mundo para tu pareja.",
+        "Haz una propuesta de matrimonio desastrosa."
+      ],
+      "picante": [
+        "Haz tu cara más sensual sin reírte.",
+        "Deja que tu pareja te haga cosquillas diez segundos.",
+        "Di una frase sexy con voz de dibujo animado."
+      ]
+    },
+    "mente": {
+      "suave": [
+        "Nombra diez frutas en quince segundos.",
+        "Di cinco países con la letra C.",
+        "Cuenta de cien para atrás de siete en siete, cinco veces.",
+        "Nombra cinco canciones de Shakira.",
+        "Di siete ciudades de Latinoamérica sin repetir país.",
+        "Describe la ropa de tu pareja con los ojos cerrados.",
+        "Di cinco palabras que rimen con \"corazón\"."
+      ],
+      "romantico": [
+        "Di la fecha exacta de su primera cita.",
+        "Nombra cinco cosas que le gusten a tu pareja.",
+        "Cuenta qué ropa llevaba tu pareja en un día especial."
+      ],
+      "picante": [
+        "Adivina con los ojos cerrados qué parte de su cara te toca los labios.",
+        "Di tres cosas que vuelvan loca a tu pareja. Que las confirme.",
+        "Di cinco lugares para un beso escondido."
+      ]
+    },
+    "sorpresa": {
+      "suave": [
+        "Cambia de lugar con tu pareja sin tocar el piso.",
+        "Tu pareja te inventa un reto ahora mismo.",
+        "Usa algo de la cocina como sombrero hasta tu próximo turno.",
+        "Tómense una foto haciendo la pose más ridícula.",
+        "Los dos hacen diez saltos a la vez.",
+        "No puedes decir \"sí\" ni \"no\" hasta tu próximo turno.",
+        "Cuenta algo que tu pareja no sepa de ti."
+      ],
+      "romantico": [
+        "Escríbele a tu pareja un mensaje bonito para que lo lea mañana.",
+        "Planea en voz alta una cita perfecta en treinta segundos.",
+        "Regálale algo que encuentres en la habitación y explica por qué."
+      ],
+      "picante": [
+        "Tu pareja elige qué prenda te quitas. Las medias cuentan.",
+        "Tu pareja te pide un beso donde quiera.",
+        "Cumple un deseo pequeño de tu pareja, ahora mismo."
+      ]
+    }
+  }
+}

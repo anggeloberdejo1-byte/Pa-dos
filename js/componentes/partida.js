@@ -115,6 +115,7 @@ export const MODOS = [
  * Devuelve los nodos de la pantalla de configuración.
  *  - config:     objeto que se actualiza y se recuerda para la próxima vez
  *  - elegirModo: mostrar Duelo / En equipo
+ *  - elegirCategorias: false si el juego usa todas siempre
  *  - opciones:   selectores extra del juego, cada uno con su `clave`
  *  - niveles:    lista de niveles; null para no mostrarlos
  *  - tiempos:    segundos por turno (opcional)
@@ -124,7 +125,7 @@ export const MODOS = [
  */
 export function nodosConfiguracion({
   ficha, reglas, contenido, config, tiempos, rondas, necesita, alEmpezar, opciones = [],
-  elegirModo = false, niveles = NIVELES, tituloRondas = 'Rondas', ayudaRondas = 'Un turno cada uno',
+  elegirModo = false, elegirCategorias = true, niveles = NIVELES, tituloRondas = 'Rondas', ayudaRondas = 'Un turno cada uno',
   nombreCartas = 'cartas', textoEmpezar = 'Empezar', nodoExtra,
 }) {
   const conteo = crear('p.partida-conteo', { role: 'status' });
@@ -138,7 +139,7 @@ export function nodosConfiguracion({
   /** Dice claramente con qué van a jugar: "todas las categorías", "solo Animales"… */
   function textoCategorias() {
     const n = config.categorias.length;
-    if (idsCategorias.length < 2) return '';
+    if (!elegirCategorias || idsCategorias.length < 2) return '';
     if (n === idsCategorias.length) return ' · todas las categorías';
     if (n === 1) return ` · solo ${contenido.categorias.find((c) => c.id === config.categorias[0]).nombre}`;
     return ` · ${n} categorías`;
@@ -173,7 +174,7 @@ export function nodosConfiguracion({
     elegirModo && opcion('modo', { titulo: 'Modo', opciones: MODOS }),
     ...opciones.map(({ clave, ...resto }) => opcion(clave, resto)),
     niveles && opcion('niveles', { titulo: 'Nivel', ayuda: 'Pueden combinar', multiple: true, opciones: niveles }),
-    contenido.categorias.length > 1 && opcion('categorias', { titulo: 'Categorías', ayuda: 'Todas, o toquen las que quieran', multiple: true, todas: { nombre: 'Todas al azar', emoji: '🎲' }, columnas: 2, opciones: contenido.categorias }),
+    elegirCategorias && contenido.categorias.length > 1 && opcion('categorias', { titulo: 'Categorías', ayuda: 'Todas, o toquen las que quieran', multiple: true, todas: { nombre: 'Todas al azar', emoji: '🎲' }, columnas: 2, opciones: contenido.categorias }),
     tiempos && opcion('segundos', { titulo: 'Tiempo por turno', opciones: tiempos.map((s) => ({ id: s, nombre: `${s} s` })) }),
     rondas && opcion('rondas', { titulo: tituloRondas, ayuda: ayudaRondas, opciones: rondas.map((r) => ({ id: r, nombre: String(r) })) }),
     nodoExtra?.(),

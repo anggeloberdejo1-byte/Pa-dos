@@ -238,3 +238,10 @@
 .boton-jugador { --cara: var(--de-jugador); --canto: color-mix(in srgb, var(--de-jugador), #22082e 50%); color: var(--tinta); }
 .en-columna .mitad-opciones { flex-direction: column; gap: 4px; }
 .en-columna .opcion-mitad { flex: none; min-height: clamp(48px, 8dvh, 70px); }
+.boton-verdad { --cara: #c084fc; --canto: #5b2b8f; color: var(--tinta); }
+.boton-reto { --cara: #ff7a5c; --canto: #93331c; color: var(--tinta); }
+.carta-suelta { border-radius: 32px; background: var(--crema); color: var(--tinta); }
+.respuesta .crece { flex: 1; }
+.dedos { display: flex; gap: 6px; }
+.dedos span { width: 12px; height: 24px; border-radius: 6px; background: #22082e; transition: height .2s, opacity .2s; align-self: flex-end; }
+.dedos .abajo { height: 8px; opacity: .3; }
