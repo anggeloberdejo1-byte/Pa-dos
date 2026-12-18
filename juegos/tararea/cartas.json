@@ -1,0 +1,184 @@
+{
+  "_ayuda": [
+    "Para agregar canciones, escribe \"Título | Artista\" dentro de la lista que corresponda y sepárala con coma.",
+    "El artista es necesario: adivinarlo da un punto extra.",
+    "Las 'voces' son los retos que salen cuando eligen Voz loca."
+  ],
+  "voces": [
+    "Con la boca cerrada", "Silbando", "Como cantante de ópera", "Como un bebé", "Solo con \"miau\"", "Como un robot",
+    "Llorando de amor", "Como trompeta", "Con voz de ultratumba", "Solo con \"cuac\"", "Muy agudo", "Muy grave",
+    "Como mosquito", "Con mucho sueño", "Solo con \"pam, pam\"", "Susurrando", "Como güira y tambora", "Riéndote"
+  ],
+  "categorias": [
+    { "id": "salsa", "nombre": "Salsa", "emoji": "🎺" },
+    { "id": "merengue", "nombre": "Merengue", "emoji": "🪘" },
+    { "id": "bachata", "nombre": "Bachata", "emoji": "🎸" },
+    { "id": "pop", "nombre": "Pop y rock latino", "emoji": "🎤" },
+    { "id": "clasicos", "nombre": "Clásicos", "emoji": "📻" },
+    { "id": "cumbia", "nombre": "Cumbia y vallenato", "emoji": "🪗" },
+    { "id": "urbano", "nombre": "Reguetón y dembow", "emoji": "🔊" },
+    { "id": "ingles", "nombre": "En inglés", "emoji": "🌎" }
+  ],
+  "cartas": {
+    "salsa": {
+      "suave": [
+        "Pedro Navaja | Rubén Blades", "Decisiones | Rubén Blades", "La vida es un carnaval | Celia Cruz",
+        "La negra tiene tumbao | Celia Cruz", "Quimbara | Celia Cruz", "El cantante | Héctor Lavoe",
+        "Periódico de ayer | Héctor Lavoe", "Aguanile | Héctor Lavoe", "Llorarás | Oscar D'León",
+        "Rebelión | Joe Arroyo", "En Barranquilla me quedo | Joe Arroyo", "Vivir mi vida | Marc Anthony",
+        "Valió la pena | Marc Anthony", "Cali pachanguero | Grupo Niche", "Oiga, mire, vea | Orquesta Guayacán",
+        "Brujería | El Gran Combo", "Un verano en Nueva York | El Gran Combo", "Gitana | Willie Colón",
+        "Idilio | Willie Colón", "El preso | Fruko y sus Tesos", "Anacaona | Cheo Feliciano",
+        "La rueda | Frankie Ruiz", "Mi libertad | Frankie Ruiz"
+      ],
+      "romantico": [
+        "Qué manera de quererte | Gilberto Santa Rosa", "Conteo regresivo | Gilberto Santa Rosa",
+        "Flor pálida | Marc Anthony", "Ahora quién | Marc Anthony", "Contra la corriente | Marc Anthony",
+        "Vivir lo nuestro | Marc Anthony y La India", "Una aventura | Grupo Niche", "Gotas de lluvia | Grupo Niche",
+        "Yo no sé mañana | Luis Enrique", "Lluvia | Eddie Santiago", "Qué locura enamorarme de ti | Eddie Santiago",
+        "Te va a doler | Maelo Ruiz", "Casi te envidio | Andy Montañez"
+      ],
+      "picante": [
+        "Ven, devórame otra vez | Lalo Rodríguez", "Aquel viejo motel | David Pabón",
+        "Desnúdate, mujer | Frankie Ruiz", "Tú me quemas | Eddie Santiago"
+      ]
+    },
+    "merengue": {
+      "suave": [
+        "La bilirrubina | Juan Luis Guerra", "Ojalá que llueva café | Juan Luis Guerra",
+        "El Niágara en bicicleta | Juan Luis Guerra", "Visa para un sueño | Juan Luis Guerra",
+        "A pedir su mano | Juan Luis Guerra", "Las avispas | Juan Luis Guerra", "La cosquillita | Juan Luis Guerra",
+        "Suavemente | Elvis Crespo", "Píntame | Elvis Crespo", "La vaca | Mala Fe", "El venao | Los Cantantes",
+        "La dueña del swing | Los Hermanos Rosario", "Abusadora | Wilfrido Vargas", "El africano | Wilfrido Vargas",
+        "El jardinero | Wilfrido Vargas", "El baile del perrito | Wilfrido Vargas", "Kulikitaka | Toño Rosario",
+        "Patacón pisao | Johnny Ventura", "Merenguero hasta la tambora | Johnny Ventura", "El tiburón | Proyecto Uno",
+        "La ventanita | Sergio Vargas", "Es mentiroso | Olga Tañón", "Volvió Juanita | Milly Quezada",
+        "La morena | Ilegales", "Compadre Pedro Juan | Luis Alberti"
+      ],
+      "romantico": [
+        "Tu sonrisa | Elvis Crespo", "Nuestra canción | Elvis Crespo", "Amor narcótico | Chichí Peralta",
+        "Procura | Chichí Peralta", "Tú eres ajena | Eddy Herrera", "Basta ya | Olga Tañón"
+      ],
+      "picante": [
+        "Entre tu cuerpo y el mío | Milly Quezada", "Pégame tu vicio | Eddy Herrera", "Loca con su tiguere | El Cata"
+      ]
+    },
+    "bachata": {
+      "suave": [
+        "Voy pa' allá | Antony Santos", "Corazón culpable | Antony Santos", "Medicina de amor | Raulín Rodríguez",
+        "Nereyda | Raulín Rodríguez", "Dile al amor | Aventura", "El malo | Aventura", "La boda | Aventura",
+        "Hermanita | Aventura", "La diabla | Romeo Santos", "Carita de inocente | Prince Royce",
+        "La bachata | Manuel Turizo", "Frío, frío | Juan Luis Guerra", "Como abeja al panal | Juan Luis Guerra",
+        "Odio | Romeo Santos y Drake"
+      ],
+      "romantico": [
+        "Obsesión | Aventura", "Un beso | Aventura", "Mi corazoncito | Aventura", "Enséñame a olvidar | Aventura",
+        "Cuándo volverás | Aventura", "Bachata rosa | Juan Luis Guerra", "Estrellitas y duendes | Juan Luis Guerra",
+        "Que me des tu cariño | Juan Luis Guerra", "Darte un beso | Prince Royce", "Corazón sin cara | Prince Royce",
+        "Stand by Me | Prince Royce", "Incondicional | Prince Royce", "Las cosas pequeñas | Prince Royce",
+        "Mi santa | Romeo Santos", "Imitadora | Romeo Santos", "Hilito | Romeo Santos",
+        "Yo también | Romeo Santos y Marc Anthony", "Te extraño | Xtreme"
+      ],
+      "picante": [
+        "Propuesta indecente | Romeo Santos", "Eres mía | Romeo Santos", "Sobredosis | Romeo Santos",
+        "Burbujas de amor | Juan Luis Guerra", "Los infieles | Aventura", "Ella y yo | Aventura y Don Omar"
+      ]
+    },
+    "pop": {
+      "suave": [
+        "La camisa negra | Juanes", "A Dios le pido | Juanes", "Waka Waka | Shakira", "Ojos así | Shakira",
+        "Ciega, sordomuda | Shakira", "Estoy aquí | Shakira", "Hips Don't Lie | Shakira", "Suerte | Shakira",
+        "Macarena | Los del Río", "Livin' la vida loca | Ricky Martin", "La copa de la vida | Ricky Martin",
+        "María | Ricky Martin", "Aserejé | Las Ketchup", "Bailando | Enrique Iglesias", "Color esperanza | Diego Torres",
+        "Limón y sal | Julieta Venegas", "Me voy | Julieta Venegas", "Oye mi amor | Maná", "Clavado en un bar | Maná",
+        "De música ligera | Soda Stereo", "Persiana americana | Soda Stereo", "Lamento boliviano | Enanitos Verdes",
+        "La flaca | Jarabe de Palo", "Bonito | Jarabe de Palo", "Torero | Chayanne", "Salomé | Chayanne",
+        "La tierra del olvido | Carlos Vives", "La bicicleta | Carlos Vives y Shakira",
+        "Corazón partío | Alejandro Sanz", "Vida de rico | Camilo", "Calma | Pedro Capó",
+        "Traicionera | Sebastián Yatra", "Hasta la raíz | Natalia Lafourcade"
+      ],
+      "romantico": [
+        "Antología | Shakira", "Es por ti | Juanes", "Andar conmigo | Julieta Venegas", "Eres | Café Tacvba",
+        "Rayando el sol | Maná", "Vuelve | Ricky Martin", "Rosas | La Oreja de Van Gogh",
+        "La playa | La Oreja de Van Gogh", "Tutu | Camilo y Pedro Capó", "Robarte un beso | Carlos Vives y Sebastián Yatra",
+        "Mi historia entre tus dedos | Gianluca Grignani", "Héroe | Enrique Iglesias",
+        "Experiencia religiosa | Enrique Iglesias", "Lo dejaría todo | Chayanne", "No me doy por vencido | Luis Fonsi",
+        "Tu falta de querer | Mon Laferte", "Nunca es suficiente | Natalia Lafourcade"
+      ],
+      "picante": [
+        "Labios compartidos | Maná", "La tortura | Shakira y Alejandro Sanz", "Chantaje | Shakira y Maluma", "Loba | Shakira"
+      ]
+    },
+    "clasicos": {
+      "suave": [
+        "La flor de la canela | Chabuca Granda", "Fina estampa | Chabuca Granda", "Contigo Perú | Arturo \"Zambo\" Cavero",
+        "Guantanamera | Joseíto Fernández", "El rey | José Alfredo Jiménez", "Volver, volver | Vicente Fernández",
+        "El Noa Noa | Juan Gabriel", "Querida | Juan Gabriel", "Hasta que te conocí | Juan Gabriel",
+        "Un millón de amigos | Roberto Carlos", "Amigo | Roberto Carlos", "Bidi bidi bom bom | Selena",
+        "Como la flor | Selena", "Ahora te puedes marchar | Luis Miguel", "Cuando calienta el sol | Luis Miguel",
+        "Caballo viejo | Simón Díaz", "Me va, me va | Julio Iglesias", "Un velero llamado Libertad | José Luis Perales",
+        "La gata bajo la lluvia | Rocío Dúrcal", "El triste | José José"
+      ],
+      "romantico": [
+        "Bésame mucho | Consuelo Velázquez", "Sabor a mí | Álvaro Carrillo", "Contigo aprendí | Armando Manzanero",
+        "Somos novios | Armando Manzanero", "El reloj | Lucho Gatica", "La barca | Luis Miguel",
+        "La incondicional | Luis Miguel", "Por amor | Rafael Solano", "Piel canela | Bobby Capó", "Eres tú | Mocedades",
+        "Detalles | Roberto Carlos", "Amor prohibido | Selena", "Si no te hubieras ido | Marco Antonio Solís",
+        "Tu cárcel | Los Bukis", "Y cómo es él | José Luis Perales", "La nave del olvido | José José",
+        "Nuestro juramento | Julio Jaramillo", "Propiedad privada | Lucha Reyes"
+      ],
+      "picante": [ "Cama y mesa | Roberto Carlos", "Gavilán o paloma | José José", "Suave | Luis Miguel" ]
+    },
+    "cumbia": {
+      "suave": [
+        "Cariñito | Los Hijos del Sol", "Muchacho provinciano | Chacalón", "El aguajal | Los Shapis",
+        "Ya se ha muerto mi abuelo | Juaneco y su Combo", "La colegiala | Los Ilusionistas", "Elsa | Los Destellos",
+        "La pollera colorá | Wilson Choperena", "La piragua | José Barros", "La gota fría | Carlos Vives",
+        "Los caminos de la vida | Los Diablitos", "El santo cachón | Los Embajadores Vallenatos",
+        "El sonidito | Hechizeros Band", "Payaso de rodeo | Caballo Dorado", "La cumbia de los trapos | Yerba Brava",
+        "Que levanten la mano | Américo", "No te creas tan importante | Damas Gratis"
+      ],
+      "romantico": [
+        "El listón de tu pelo | Los Ángeles Azules", "Cómo te voy a olvidar | Los Ángeles Azules",
+        "Olvídala | Binomio de Oro", "Oye mujer | Raymix", "Lárgate | Hermanos Yaipén"
+      ],
+      "picante": []
+    },
+    "urbano": {
+      "suave": [
+        "Gasolina | Daddy Yankee", "Lo que pasó, pasó | Daddy Yankee", "Rompe | Daddy Yankee", "Limbo | Daddy Yankee",
+        "Con calma | Daddy Yankee", "Danza Kuduro | Don Omar", "Dale Don dale | Don Omar", "Pobre diabla | Don Omar",
+        "Tití me preguntó | Bad Bunny", "DtMF | Bad Bunny", "Callaíta | Bad Bunny", "Mi gente | J Balvin",
+        "Tusa | Karol G y Nicki Minaj", "Bichota | Karol G", "Provenza | Karol G", "Hawái | Maluma",
+        "Despechá | Rosalía", "La mamá de la mamá | El Alfa", "Singapur | El Alfa", "Atrévete-te-te | Calle 13"
+      ],
+      "romantico": [
+        "Baile inolvidable | Bad Bunny", "Ojitos lindos | Bad Bunny", "Yo voy | Zion & Lennox"
+      ],
+      "picante": [
+        "Despacito | Luis Fonsi y Daddy Yankee", "Dura | Daddy Yankee", "Rakata | Wisin & Yandel", "Dile | Don Omar",
+        "Me porto bonito | Bad Bunny", "Safaera | Bad Bunny", "Felices los 4 | Maluma", "Mi cama | Karol G"
+      ]
+    },
+    "ingles": {
+      "suave": [
+        "Thriller | Michael Jackson", "Billie Jean | Michael Jackson", "Beat It | Michael Jackson", "Single Ladies | Beyoncé",
+        "We Will Rock You | Queen", "Bohemian Rhapsody | Queen", "I Want It That Way | Backstreet Boys",
+        "Wannabe | Spice Girls", "Dancing Queen | ABBA", "Stayin' Alive | Bee Gees", "YMCA | Village People",
+        "Let It Be | The Beatles", "Hey Jude | The Beatles", "Uptown Funk | Bruno Mars", "Happy | Pharrell Williams",
+        "Smells Like Teen Spirit | Nirvana", "Sweet Child O' Mine | Guns N' Roses", "Eye of the Tiger | Survivor",
+        "Livin' on a Prayer | Bon Jovi", "Take On Me | a-ha", "Baby | Justin Bieber", "Shake It Off | Taylor Swift",
+        "Poker Face | Lady Gaga", "Umbrella | Rihanna", "Rolling in the Deep | Adele"
+      ],
+      "romantico": [
+        "I Will Always Love You | Whitney Houston", "My Heart Will Go On | Céline Dion", "Perfect | Ed Sheeran",
+        "All of Me | John Legend", "Stand by Me | Ben E. King", "Can't Help Falling in Love | Elvis Presley",
+        "Someone Like You | Adele", "Just the Way You Are | Bruno Mars"
+      ],
+      "picante": [
+        "Careless Whisper | George Michael", "Let's Get It On | Marvin Gaye", "Sex Bomb | Tom Jones",
+        "Hot Stuff | Donna Summer", "Shape of You | Ed Sheeran"
+      ]
+    }
+  }
+}

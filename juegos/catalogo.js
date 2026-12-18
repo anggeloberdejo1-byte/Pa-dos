@@ -8,7 +8,8 @@ export const SECCIONES = [
       cargar: () => import('./charadas/charadas.js') },
     { id: 'dibuja', nombre: 'Dibuja y adivina', emoji: '🎨', color: '#ffb03d', lema: 'Dibuja con el dedo. Adivina volando.',
       cargar: () => import('./dibuja/dibuja.js') },
-    { id: 'tararea', nombre: 'Tararea la canción', emoji: '🎶', color: '#ffd23f' },
+    { id: 'tararea', nombre: 'Tararea la canción', emoji: '🎶', color: '#e879f9', lema: 'Tararea sin la letra. Adivina el tema.',
+      cargar: () => import('./tararea/tararea.js') },
     { id: 'prohibida', nombre: 'Palabra prohibida', emoji: '🤐', color: '#ff6f61' },
   ] },
   { nombre: 'Conocerse y conversar', emoji: '💬', juegos: [

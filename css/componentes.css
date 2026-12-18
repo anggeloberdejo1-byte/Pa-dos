@@ -148,5 +148,20 @@
 .carta { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; padding: 22px 20px; text-align: center; }
 .carta-categoria { display: flex; gap: 8px; font-weight: 800; color: #6b2a6e; }
 .carta-texto { font-weight: 800; line-height: 1.02; text-wrap: balance; }
-.carta-pista { font-size: 1.25rem; min-height: 1.4em; color: #6b2a6e; }
+.carta-pista { margin-top: 10px; font-size: 1.25rem; color: #6b2a6e; }
 .boton-pasar { --cara: var(--crema); --canto: #b08aa6; color: var(--tinta); }
+
+/* ---------- Juegos de cartas contra reloj ---------- */
+.turno-mesa { flex: 1; display: grid; min-height: 0; }
+.turno-mesa > * { grid-area: 1 / 1; }
+.boton-detalle { font-size: .9375rem; font-weight: 500; }
+.jugadas-ayuda { text-align: center; margin-bottom: -8px; }
+.jugadas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.jugada { width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px 8px 16px; text-align: left; line-height: 1.15; border: 0; border-radius: 18px; background: var(--superficie); color: var(--texto-suave); }
+.jugada-nota { display: block; font-size: .9375rem; }
+.jugada-marca { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--borde); font-weight: 800; }
+.jugada[aria-pressed='true'] { color: var(--texto); font-weight: 800; }
+.jugada[aria-pressed='true'] .jugada-marca { background: var(--lima); border-color: var(--lima); color: var(--tinta); }
+.turno-botones.de-tres { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.turno-botones.de-tres .boton { font-size: 1.2rem; padding: 8px 4px; }
+.boton-extra { --cara: var(--amarillo); --canto: #a87508; }

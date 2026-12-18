@@ -82,7 +82,7 @@ function aplanar(datos) {
 export async function cargarContenido({ url, escenario, ficha, alListo }) {
   try {
     const [datos, premios] = await Promise.all([leerJSON(url), leerJSON(RUTA_PREMIOS)]);
-    if (escenario.vivo) alListo({ categorias: datos.categorias, cartas: aplanar(datos), premios });
+    if (escenario.vivo) alListo({ datos, categorias: datos.categorias, cartas: aplanar(datos), premios });
   } catch (error) {
     console.error(error);
     if (escenario.vivo) escenario.fase(crearBarra(ficha.nombre),
@@ -103,9 +103,10 @@ export const MODOS = [
  * Devuelve los nodos de la pantalla de configuración.
  *  - config: objeto que se actualiza y se recuerda para la próxima vez
  *  - tiempos, rondas: opciones numéricas
+ *  - opciones: selectores extra del juego, cada uno con su `clave`
  *  - necesita(config): cuántas cartas puede gastar la partida
  */
-export function nodosConfiguracion({ ficha, reglas, contenido, config, tiempos, rondas, necesita, alEmpezar }) {
+export function nodosConfiguracion({ ficha, reglas, contenido, config, tiempos, rondas, necesita, alEmpezar, opciones = [] }) {
   const conteo = crear('p.partida-conteo', { role: 'status' });
   const empezar = crear('button.boton.boton-principal', { type: 'button', onclick: alEmpezar }, 'Empezar');
 
@@ -135,6 +136,7 @@ export function nodosConfiguracion({ ficha, reglas, contenido, config, tiempos, 
       crear('summary', {}, '¿Cómo se juega?'),
       crear('ol', {}, reglas.map((r) => crear('li', {}, r)))),
     opcion('modo', { titulo: 'Modo', opciones: MODOS }),
+    ...opciones.map(({ clave, ...resto }) => opcion(clave, resto)),
     opcion('niveles', { titulo: 'Nivel', ayuda: 'Pueden combinar', multiple: true, opciones: NIVELES }),
     opcion('categorias', { titulo: 'Categorías', ayuda: 'Elijan una o varias', multiple: true, columnas: 2, opciones: contenido.categorias }),
     opcion('segundos', { titulo: 'Tiempo por turno', opciones: tiempos.map((s) => ({ id: s, nombre: `${s} s` })) }),
