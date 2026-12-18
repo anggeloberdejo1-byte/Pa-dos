@@ -165,3 +165,43 @@
 .turno-botones.de-tres { grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .turno-botones.de-tres .boton { font-size: 1.2rem; padding: 8px 4px; }
 .boton-extra { --cara: var(--amarillo); --canto: #a87508; }
+.boton-falta { --cara: #ff6b5e; --canto: #93251c; }
+.jugada.falta .jugada-marca { background: #ff6b5e; border-color: #ff6b5e; color: var(--tinta); }
+
+/* ---------- Pantalla partida en dos ---------- */
+.mitades { position: fixed; inset: 0; z-index: 3; display: grid; grid-template-rows: 1fr auto 1fr; background: #1b0725; color: var(--tinta); touch-action: manipulation; }
+.mitad { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-height: 0; padding: 10px max(14px, calc(50vw - 226px)) calc(12px + env(safe-area-inset-bottom)); text-align: center; background: var(--de-jugador); transition: background .2s; overflow: hidden; }
+.mitad.jugador-1 { transform: rotate(180deg); padding-bottom: calc(12px + env(safe-area-inset-top)); }
+.mitad.listo { background: color-mix(in srgb, var(--de-jugador), #22082e 35%); }
+.mitad-nombre { font-weight: 800; }
+.mitad-texto { font-weight: 800; font-size: clamp(1.15rem, 3.1dvh, 1.6rem); line-height: 1.12; text-wrap: balance; }
+.mitad-texto span { display: block; font-size: 1rem; font-weight: 500; }
+.mitad-opciones { display: flex; gap: 10px; width: 100%; }
+.opcion-mitad { --cara: var(--crema); --canto: rgb(34 8 46 / .45); color: var(--tinta); flex: 1; min-width: 0; min-height: 64px; padding: 8px; font-size: clamp(1rem, 2.5dvh, 1.2rem); }
+.opcion-mitad[aria-pressed='true'] { --cara: var(--lima); opacity: 1; }
+.mitad-estado { min-height: 1.35em; font-weight: 800; font-size: 1rem; line-height: 1.15; }
+.mitades-centro { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; padding: 4px 12px; min-height: 60px; color: #fff6ec; text-align: center; }
+.mitades-centro .boton-icono { width: 44px; height: 44px; background: #3d1a49; }
+.mitades-centro-texto { font-weight: 800; font-size: 1.125rem; }
+.mitades-centro-texto .boton { min-height: 48px; margin: 0; font-size: 1.1rem; box-shadow: none; }
+
+/* ---------- Juegos por rondas ---------- */
+.carta-grande { flex: 1; display: grid; min-height: 270px; max-height: 430px; }
+.carta-frase { line-height: 1.12; }
+.turno-de { text-align: center; font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+.respuestas { display: grid; gap: 10px; }
+.respuesta { --cara: var(--superficie); justify-content: flex-start; text-align: left; font-size: 1.15rem; }
+.respuesta.bien { --cara: var(--lima); --canto: #5d8410; color: var(--tinta); opacity: 1; }
+.respuesta.mal { --cara: #ff6b5e; --canto: #93251c; color: var(--tinta); opacity: 1; }
+.enunciado { text-align: center; font-size: 1.6rem; font-weight: 800; line-height: 1.12; text-wrap: balance; margin: auto 0; padding: 8px 0; }
+.fila-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.boton-alto { min-height: 130px; flex-direction: column; font-size: 1.5rem; }
+.boton-alto .emoji { font-size: 2.8rem; line-height: 1; }
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.lista li { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; min-height: 58px; border-radius: 18px; background: var(--superficie); line-height: 1.2; }
+.lista li > span:first-child, .lista li > .crece { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.lista .boton-icono { background: var(--superficie-2); width: 44px; height: 44px; }
+.hecho { text-decoration: line-through; opacity: .65; }
+.boton-jugador { --cara: var(--de-jugador); --canto: color-mix(in srgb, var(--de-jugador), #22082e 50%); color: var(--tinta); }
+.en-columna .mitad-opciones { flex-direction: column; gap: 4px; }
+.en-columna .opcion-mitad { flex: none; min-height: clamp(48px, 8dvh, 70px); }

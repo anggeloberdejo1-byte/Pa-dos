@@ -1,0 +1,192 @@
+{
+  "_ayuda": [
+    "Formato: Palabra | prohibida 1, prohibida 2, prohibida 3, prohibida 4"
+  ],
+  "categorias": [
+    {
+      "id": "cosas",
+      "nombre": "Cosas y lugares",
+      "emoji": "🧳"
+    },
+    {
+      "id": "personas",
+      "nombre": "Personas y personajes",
+      "emoji": "🧑‍🎤"
+    },
+    {
+      "id": "comida",
+      "nombre": "Comida y bebida",
+      "emoji": "🍛"
+    },
+    {
+      "id": "acciones",
+      "nombre": "Acciones y momentos",
+      "emoji": "🎬"
+    }
+  ],
+  "cartas": {
+    "cosas": {
+      "suave": [
+        "Playa | arena, mar, sol, vacaciones",
+        "Avión | volar, aeropuerto, piloto, viajar",
+        "Espejo | reflejo, mirar, cara, vidrio",
+        "Paraguas | lluvia, mojar, agua, sombrilla",
+        "Ascensor | subir, bajar, piso, edificio",
+        "Semáforo | rojo, verde, carro, calle",
+        "Almohada | dormir, cama, cabeza, suave",
+        "Reloj | hora, tiempo, muñeca, minutos",
+        "Llave | puerta, abrir, cerradura, casa",
+        "Maleta | viaje, ropa, empacar, avión",
+        "Nevera | frío, comida, cocina, hielo",
+        "Biblioteca | libros, leer, silencio, estudiar",
+        "Hospital | doctor, enfermo, médico, ambulancia",
+        "Gimnasio | pesas, ejercicio, músculos, entrenar",
+        "Cementerio | muertos, tumba, enterrar, flores",
+        "Escoba | barrer, piso, bruja, limpiar",
+        "Lentes | ver, ojos, cara, sol",
+        "Cajero automático | dinero, banco, tarjeta, efectivo",
+        "Control remoto | televisor, canal, botones, pilas",
+        "Cine | película, palomitas, pantalla, ver",
+        "Volcán | lava, montaña, erupción, fuego",
+        "Luna | noche, cielo, planeta, astronauta",
+        "Mosquitero | mosquito, cama, picar, red",
+        "Abanico | aire, calor, viento, ventilador",
+        "Hamaca | acostarse, mecer, dormir, colgar"
+      ],
+      "romantico": [
+        "Anillo | dedo, boda, matrimonio, joya",
+        "Rosa | flor, roja, espinas, regalo",
+        "Vela | luz, fuego, cera, cena",
+        "Luna de miel | boda, viaje, casados, hotel",
+        "Altar | boda, iglesia, novia, casarse",
+        "Serenata | cantar, ventana, guitarra, mariachi",
+        "Carta de amor | escribir, papel, enamorado, sobre",
+        "Bombones | chocolate, dulce, caja, regalo"
+      ],
+      "picante": [
+        "Motel | hotel, cama, pareja, horas",
+        "Lencería | ropa, interior, encaje, mujer",
+        "Jacuzzi | agua, burbujas, caliente, bañarse",
+        "Tacones | zapatos, altos, mujer, caminar",
+        "Esposas | policía, manos, preso, cama",
+        "Discoteca | bailar, música, noche, fiesta"
+      ]
+    },
+    "personas": {
+      "suave": [
+        "Suegra | madre, esposo, esposa, familia",
+        "Shakira | cantante, colombiana, caderas, Piqué",
+        "Messi | fútbol, Argentina, gol, Barcelona",
+        "Bad Bunny | conejo, reguetón, Puerto Rico, cantante",
+        "Batman | murciélago, capa, Robin, Ciudad Gótica",
+        "Santa Claus | Navidad, regalos, barba, trineo",
+        "Dentista | dientes, boca, muela, doctor",
+        "Policía | ladrón, uniforme, patrulla, arrestar",
+        "Taxista | carro, manejar, pasajero, llevar",
+        "Bombero | fuego, agua, camión, manguera",
+        "Payaso | circo, nariz, risa, maquillaje",
+        "Vampiro | sangre, colmillos, Drácula, noche",
+        "Pirata | barco, parche, tesoro, loro",
+        "Bruja | escoba, magia, hechizo, sombrero",
+        "Juan Luis Guerra | cantante, dominicano, bachata, café",
+        "Celia Cruz | azúcar, salsa, Cuba, cantante",
+        "El Chavo del 8 | barril, vecindad, Quico, torta",
+        "Profesora | escuela, enseñar, alumnos, clase",
+        "Astronauta | espacio, Luna, cohete, NASA",
+        "Vecino | casa, lado, edificio, vivir"
+      ],
+      "romantico": [
+        "Cupido | flecha, amor, ángel, corazón",
+        "Novia | boda, vestido, blanco, pareja",
+        "Romeo | Julieta, Shakespeare, amor, balcón",
+        "Alma gemela | amor, pareja, ideal, otra mitad",
+        "Admirador secreto | amor, desconocido, carta, gustar",
+        "Luis Miguel | sol, cantante, México, bolero"
+      ],
+      "picante": [
+        "Amante | infiel, engañar, esposo, secreto",
+        "Ex | pareja, terminar, pasado, relación",
+        "Stripper | desnudarse, bailar, tubo, ropa",
+        "Don Juan | mujeres, conquistar, seductor, mujeriego",
+        "Masajista | manos, espalda, aceite, relajar",
+        "James Bond | 007, agente, espía, película"
+      ]
+    },
+    "comida": {
+      "suave": [
+        "Ceviche | pescado, limón, Perú, crudo",
+        "Mangú | plátano, desayuno, dominicano, puré",
+        "Pizza | queso, Italia, masa, redonda",
+        "Sancocho | sopa, carnes, víveres, olla",
+        "Café | taza, negro, mañana, despertar",
+        "Helado | frío, cono, crema, sabor",
+        "Aguacate | verde, guacamole, semilla, ensalada",
+        "Pollo a la brasa | papas, Perú, asado, ave",
+        "Empanada | masa, rellena, freír, carne",
+        "Huevo | gallina, yema, cáscara, freír",
+        "Arroz con leche | dulce, canela, postre, blanco",
+        "Coco | palmera, agua, blanco, fruta",
+        "Pastel | cumpleaños, velas, dulce, torta",
+        "Sushi | Japón, arroz, pescado, palitos",
+        "Hamburguesa | pan, carne, queso, McDonald's",
+        "Tostones | plátano, freír, verde, aplastar",
+        "Ají | picante, chile, rojo, boca",
+        "Sopa | caliente, cuchara, plato, líquido"
+      ],
+      "romantico": [
+        "Champaña | brindar, burbujas, copa, celebrar",
+        "Fresas con chocolate | fruta, rojo, dulce, bañar",
+        "Cena romántica | velas, restaurante, pareja, comer",
+        "Desayuno en la cama | mañana, bandeja, comer, sorpresa"
+      ],
+      "picante": [
+        "Mamajuana | dominicana, ron, raíces, botella",
+        "Pisco sour | Perú, limón, trago, huevo",
+        "Tequila | México, sal, limón, shot",
+        "Ostras | mar, afrodisíaco, concha, crudo",
+        "Crema batida | blanca, dulce, pastel, lamer"
+      ]
+    },
+    "acciones": {
+      "suave": [
+        "Roncar | dormir, ruido, noche, nariz",
+        "Estornudar | nariz, salud, gripe, achís",
+        "Bailar merengue | música, ritmo, dominicano, pareja",
+        "Cumpleaños | años, pastel, fiesta, regalo",
+        "Mudanza | casa, cajas, cambiar, muebles",
+        "Apagón | luz, oscuro, electricidad, se fue",
+        "Selfie | foto, cámara, teléfono, cara",
+        "Dieta | comer, bajar, peso, gorda",
+        "Resaca | beber, alcohol, cabeza, fiesta",
+        "Karaoke | cantar, micrófono, canción, letra",
+        "Tormenta | lluvia, rayo, trueno, viento",
+        "Examen | estudiar, prueba, nota, escuela",
+        "Regatear | precio, mercado, barato, vender",
+        "Hacer fila | esperar, banco, gente, turno",
+        "Chisme | contar, hablar, secreto, vecina",
+        "Entrevista de trabajo | empleo, jefe, preguntas, contratar",
+        "Dormir la siesta | tarde, cama, descansar, almuerzo",
+        "Perderse | camino, mapa, encontrar, lugar"
+      ],
+      "romantico": [
+        "Primera cita | salir, conocer, pareja, nervios",
+        "Aniversario | año, fecha, pareja, celebrar",
+        "Pedir matrimonio | anillo, casarse, rodilla, boda",
+        "Abrazo | brazos, apretar, cariño, cuerpo",
+        "Reconciliación | pelea, perdón, pareja, volver",
+        "Beso | boca, labios, amor, lengua",
+        "Celos | pareja, desconfiar, otra persona, rabia",
+        "Extrañar | lejos, falta, alguien, volver"
+      ],
+      "picante": [
+        "Coquetear | gustar, mirar, conquistar, guiñar",
+        "Striptease | ropa, quitar, bailar, desnudo",
+        "Chupetón | cuello, marca, beso, morado",
+        "Perreo | reguetón, bailar, pegado, abajo",
+        "Masaje | manos, espalda, aceite, relajar",
+        "Juego de la botella | girar, beso, círculo, reto",
+        "Escapada de fin de semana | hotel, viaje, pareja, sábado"
+      ]
+    }
+  }
+}

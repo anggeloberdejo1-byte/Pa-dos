@@ -52,7 +52,7 @@ export default function dibuja(contenedor, ficha) {
   function configurar() {
     partida = null;
     fase(...nodosConfiguracion({
-      ficha, contenido, config, reglas: REGLAS, tiempos: [45, 60, 90], rondas: [1, 2, 3, 5],
+      ficha, contenido, config, elegirModo: true, reglas: REGLAS, tiempos: [45, 60, 90], rondas: [1, 2, 3, 5],
       necesita: (c) => c.rondas * 2 * (1 + CAMBIOS),
       alEmpezar: () => iniciar(),
     }));

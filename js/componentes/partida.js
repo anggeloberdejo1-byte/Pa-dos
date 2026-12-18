@@ -68,13 +68,14 @@ async function leerJSON(url) {
   return respuesta.json();
 }
 
-/** "Título | pista" → { id, texto, pista, categoria, nivel } */
+/** "Título | pista" → { id, texto, pista, partes, categoria, nivel } */
 function aplanar(datos) {
   return datos.categorias.flatMap((categoria) =>
     Object.entries(datos.cartas[categoria.id]).flatMap(([nivel, lista]) =>
       lista.map((linea) => {
-        const [texto, pista] = linea.split('|').map((t) => t.trim());
-        return { id: `${categoria.id}:${texto}`, texto, pista, categoria, nivel };
+        const partes = linea.split('|').map((t) => t.trim());
+        const [texto, pista] = partes;
+        return { id: `${categoria.id}:${texto}`, texto, pista, partes, categoria, nivel };
       })));
 }
 
@@ -101,24 +102,32 @@ export const MODOS = [
 
 /**
  * Devuelve los nodos de la pantalla de configuración.
- *  - config: objeto que se actualiza y se recuerda para la próxima vez
- *  - tiempos, rondas: opciones numéricas
- *  - opciones: selectores extra del juego, cada uno con su `clave`
- *  - necesita(config): cuántas cartas puede gastar la partida
+ *  - config:     objeto que se actualiza y se recuerda para la próxima vez
+ *  - elegirModo: mostrar Duelo / En equipo
+ *  - opciones:   selectores extra del juego, cada uno con su `clave`
+ *  - niveles:    lista de niveles; null para no mostrarlos
+ *  - tiempos:    segundos por turno (opcional)
+ *  - rondas:     números a elegir (opcional), con tituloRondas y ayudaRondas
+ *  - necesita(config): cuántas cartas puede gastar la partida (opcional)
+ *  - nodoExtra(): contenido propio del juego antes del botón (opcional)
  */
-export function nodosConfiguracion({ ficha, reglas, contenido, config, tiempos, rondas, necesita, alEmpezar, opciones = [] }) {
+export function nodosConfiguracion({
+  ficha, reglas, contenido, config, tiempos, rondas, necesita, alEmpezar, opciones = [],
+  elegirModo = false, niveles = NIVELES, tituloRondas = 'Rondas', ayudaRondas = 'Un turno cada uno',
+  nombreCartas = 'cartas en el mazo', textoEmpezar = 'Empezar', nodoExtra,
+}) {
   const conteo = crear('p.partida-conteo', { role: 'status' });
-  const empezar = crear('button.boton.boton-principal', { type: 'button', onclick: alEmpezar }, 'Empezar');
+  const empezar = crear('button.boton.boton-principal', { type: 'button', onclick: alEmpezar }, textoEmpezar);
 
   function revisar() {
     const hay = cartasElegidas(contenido.cartas, config).length;
-    const minimo = necesita(config);
+    const minimo = necesita?.(config) ?? 1;
     const alcanzan = hay >= minimo;
     empezar.disabled = !alcanzan;
     conteo.classList.toggle('falta', !alcanzan);
     conteo.textContent = alcanzan
-      ? `${hay} cartas en el mazo`
-      : `Hay ${hay} cartas y esta partida usa hasta ${minimo}. Agrega otra categoría o nivel.`;
+      ? `${hay} ${nombreCartas}`
+      : `Hay ${hay} cartas y esta partida usa hasta ${minimo}. Agrega otra categoría o nivel, o baja las rondas.`;
   }
   const opcion = (clave, resto) => crearSelector({
     ...resto, valor: config[clave],
@@ -135,12 +144,13 @@ export function nodosConfiguracion({ ficha, reglas, contenido, config, tiempos, 
     crear('details.reglas', {},
       crear('summary', {}, '¿Cómo se juega?'),
       crear('ol', {}, reglas.map((r) => crear('li', {}, r)))),
-    opcion('modo', { titulo: 'Modo', opciones: MODOS }),
+    elegirModo && opcion('modo', { titulo: 'Modo', opciones: MODOS }),
     ...opciones.map(({ clave, ...resto }) => opcion(clave, resto)),
-    opcion('niveles', { titulo: 'Nivel', ayuda: 'Pueden combinar', multiple: true, opciones: NIVELES }),
-    opcion('categorias', { titulo: 'Categorías', ayuda: 'Elijan una o varias', multiple: true, columnas: 2, opciones: contenido.categorias }),
-    opcion('segundos', { titulo: 'Tiempo por turno', opciones: tiempos.map((s) => ({ id: s, nombre: `${s} s` })) }),
-    opcion('rondas', { titulo: 'Rondas', ayuda: 'Un turno cada uno', opciones: rondas.map((r) => ({ id: r, nombre: String(r) })) }),
+    niveles && opcion('niveles', { titulo: 'Nivel', ayuda: 'Pueden combinar', multiple: true, opciones: niveles }),
+    contenido.categorias.length > 1 && opcion('categorias', { titulo: 'Categorías', ayuda: 'Elijan una o varias', multiple: true, columnas: 2, opciones: contenido.categorias }),
+    tiempos && opcion('segundos', { titulo: 'Tiempo por turno', opciones: tiempos.map((s) => ({ id: s, nombre: `${s} s` })) }),
+    rondas && opcion('rondas', { titulo: tituloRondas, ayuda: ayudaRondas, opciones: rondas.map((r) => ({ id: r, nombre: String(r) })) }),
+    nodoExtra?.(),
     crear('div.pie-fijo', {}, conteo, empezar),
   ];
 }
@@ -220,15 +230,20 @@ export function crearEscenaTurno({ segundos, insignia, cuerpo, pie, notaPausa, a
 /**
  * Registra el resultado y devuelve { nodos, celebrar }.
  *  - unidad: ['acierto', 'aciertos']
+ *  - claveRecord: con qué opciones se compara el récord en equipo
+ *  - propio: { titulo, detalle, puntaje } para juegos sin ganador ni premio
  *  - extra:  nodo opcional entre el premio y los botones
  */
-export function prepararFinal({ ficha, jugadores, partida, premios, unidad, extra, alRevancha, alConfigurar }) {
+export function prepararFinal({ ficha, jugadores, partida, premios, unidad, extra, alRevancha, alConfigurar, claveRecord, propio }) {
   const { puntos, modo, rondas, segundos, niveles } = partida;
   const total = puntos[0] + puntos[1];
   const nivelPremio = alAzar(niveles);
   let encabezado, detalle, premio, festejar = true;
 
-  if (modo === 'duelo' && puntos[0] !== puntos[1]) {
+  if (propio) {
+    encabezado = propio.titulo;
+    detalle = propio.detalle;
+  } else if (modo === 'duelo' && puntos[0] !== puntos[1]) {
     const gana = puntos[0] > puntos[1] ? 0 : 1;
     registrarPartida(ficha.id, gana);
     encabezado = `¡Ganó ${jugadores[gana].nombre}!`;
@@ -242,7 +257,7 @@ export function prepararFinal({ ficha, jugadores, partida, premios, unidad, extr
       encabezado = '¡Empate!';
       detalle = 'Nadie gana, nadie lava los platos. ¿Desempatan?';
     } else {
-      const { anterior, esNuevo } = registrarRecord(`${ficha.id}.${segundos}s.${rondas}r`, total);
+      const { anterior, esNuevo } = registrarRecord(claveRecord ?? `${ficha.id}.${segundos}s.${rondas}r`, total);
       encabezado = esNuevo ? '¡Nuevo récord!' : 'Buen equipo';
       if (esNuevo) detalle = anterior ? `Superaron su marca anterior de ${anterior}.` : 'Es su primera marca con estas opciones.';
       else detalle = anterior ? `Su récord con estas opciones es ${anterior}.` : 'Todavía no tienen una marca con estas opciones.';
@@ -252,7 +267,7 @@ export function prepararFinal({ ficha, jugadores, partida, premios, unidad, extr
 
   const carta = crearTarjeta({
     dorso: crear('span.premio-dorso', {}, emoji('🎁'), 'Toca para ver el premio'),
-    frente: crear('p.premio-texto', {}, premio),
+    frente: crear('p.premio-texto', {}, premio ?? ''),
   });
   const botonPremio = crear('button.premio', {
     type: 'button', 'aria-label': 'Ver el premio',
@@ -268,13 +283,13 @@ export function prepararFinal({ ficha, jugadores, partida, premios, unidad, extr
       crearBarra(''),
       crear('div.partida-resumen', {}, crear('h1.titular', { role: 'status' }, encabezado),
         detalle && crear('p.frase', {}, detalle)),
-      modo === 'duelo'
+      modo === 'duelo' || propio?.puntaje
         ? crearPuntaje({ jugadores, puntos })
-        : crear('p.partida-equipo', {}, crear('strong', {}, String(total)), ` ${unidad[total === 1 ? 0 : 1]} juntos`),
-      botonPremio,
+        : modo === 'equipo' && crear('p.partida-equipo', {}, crear('strong', {}, String(total)), ` ${unidad[total === 1 ? 0 : 1]} juntos`),
+      !propio && botonPremio,
       extra,
       crear('div.acciones.al-fondo', {},
-        crear('button.boton.boton-principal', { type: 'button', onclick: () => { sonido.toque(); alRevancha(); } }, 'Revancha'),
+        crear('button.boton.boton-principal', { type: 'button', onclick: () => { sonido.toque(); alRevancha(); } }, propio ? 'Jugar otra vez' : 'Revancha'),
         crear('button.boton', { type: 'button', onclick: alConfigurar }, 'Cambiar opciones'),
         crear('button.boton.boton-plano', { type: 'button', onclick: () => ir('inicio') }, 'Volver al menú')),
     ],

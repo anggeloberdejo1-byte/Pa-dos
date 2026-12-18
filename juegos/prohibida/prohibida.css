@@ -1,0 +1,4 @@
+/* Estilos propios de Palabra prohibida */
+.prohibidas { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 5px; }
+.prohibidas li { padding: 5px 10px; border-radius: 12px; background: #ffd9d4; color: #7a130b; font-weight: 800; font-size: 1.125rem; line-height: 1.2; }
+.prohibidas li::before { content: '✕ '; }

@@ -6,7 +6,7 @@ import { ir } from '../nucleo/navegacion.js';
 import { NOMBRE_APP } from '../config.js';
 import { botonSilencio } from '../componentes/barra.js';
 import { crearPuntaje } from '../componentes/puntaje.js';
-import { SECCIONES, JUEGOS } from '../../juegos/catalogo.js';
+import { SECCIONES } from '../../juegos/catalogo.js';
 
 /** Oscuro por defecto; el claro solo si lo eligen. */
 export function aplicarTema() {
@@ -35,24 +35,13 @@ function botonTema() {
 }
 
 export function inicio(contenedor) {
-  const listos = JUEGOS.filter((j) => j.cargar);
-
-  const jugables = listos.map((j) => crear('button.juego-listo', {
-    type: 'button', estilo: { '--color': j.color },
-    onclick: () => { sonido.toque(); ir('juego', j); },
-  }, crear('span.juego-icono', { 'aria-hidden': 'true' }, j.emoji),
-  crear('span.juego-textos', {},
-    crear('span.juego-nombre', {}, j.nombre),
-    crear('span', {}, j.lema)),
-  crear('span.juego-ir', { 'aria-hidden': 'true' }, '▶')));
-
-  const secciones = SECCIONES.map((s) => {
-    const pendientes = s.juegos.filter((j) => !j.cargar);
-    return pendientes.length > 0 && crear('section.seccion', {},
-      crear('h3', {}, emoji(s.emoji), s.nombre),
-      crear('ul.proximos', {}, pendientes.map((j) => crear('li', { estilo: { '--color': j.color } },
-        crear('span.proximo-icono', { 'aria-hidden': 'true' }, j.emoji), j.nombre))));
-  });
+  const secciones = SECCIONES.map((s) => ({ ...s, juegos: s.juegos.filter((j) => j.cargar) })).filter((s) => s.juegos.length).map((s) => crear('section.seccion', {},
+    crear('h2', {}, emoji(s.emoji), s.nombre),
+    crear('div.juegos', {}, s.juegos.map((j) => crear('button.juego-listo', {
+      type: 'button', estilo: { '--color': j.color },
+      onclick: () => { sonido.toque(); ir('juego', j); },
+    }, crear('span.juego-icono', { 'aria-hidden': 'true' }, j.emoji),
+    crear('span.juego-nombre', {}, j.nombre))))));
 
   contenedor.append(
     crear('header.barra', {}, crear('h1.logo', {}, NOMBRE_APP), botonTema(), botonSilencio()),
@@ -61,8 +50,6 @@ export function inicio(contenedor) {
       onclick: () => { sonido.toque(); ir('marcador'); },
     }, crearPuntaje({ jugadores: leerJugadores(), puntos: totales() }),
     crear('span.marcador-pie', { id: 'ver-marcador' }, 'Partidas ganadas · ver marcador')),
-    crear('section.seccion', {}, crear('h2', {}, 'Listos para jugar'), jugables),
-    crear('h2.titulo-proximos', {}, 'Próximamente'),
-    ...secciones.filter(Boolean),
+    ...secciones,
   );
 }

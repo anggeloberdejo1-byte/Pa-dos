@@ -4,19 +4,24 @@
 // (ver js/nucleo/navegacion.js).
 export const SECCIONES = [
   { nombre: 'Actuar y adivinar', emoji: '🎭', juegos: [
-    { id: 'charadas', nombre: 'Charadas', emoji: '🎭', color: '#ff5c8f', lema: 'Actúa sin hablar. Adivina contra reloj.',
+    { id: 'charadas', nombre: 'Charadas', emoji: '🎭', color: '#ff5c8f',
       cargar: () => import('./charadas/charadas.js') },
-    { id: 'dibuja', nombre: 'Dibuja y adivina', emoji: '🎨', color: '#ffb03d', lema: 'Dibuja con el dedo. Adivina volando.',
+    { id: 'dibuja', nombre: 'Dibuja y adivina', emoji: '🎨', color: '#ffb03d',
       cargar: () => import('./dibuja/dibuja.js') },
-    { id: 'tararea', nombre: 'Tararea la canción', emoji: '🎶', color: '#e879f9', lema: 'Tararea sin la letra. Adivina el tema.',
+    { id: 'tararea', nombre: 'Tararea la canción', emoji: '🎶', color: '#e879f9',
       cargar: () => import('./tararea/tararea.js') },
-    { id: 'prohibida', nombre: 'Palabra prohibida', emoji: '🤐', color: '#ff6f61' },
+    { id: 'prohibida', nombre: 'Palabra prohibida', emoji: '🤐', color: '#ff6f61',
+      cargar: () => import('./prohibida/prohibida.js') },
   ] },
   { nombre: 'Conocerse y conversar', emoji: '💬', juegos: [
-    { id: 'conoces', nombre: '¿Qué tanto me conoces?', emoji: '🕵️', color: '#c084fc' },
-    { id: 'probable', nombre: '¿Quién es más probable que…?', emoji: '🫵', color: '#f59ad6' },
-    { id: 'prefieres', nombre: '¿Qué prefieres?', emoji: '🤔', color: '#8fb4ff' },
-    { id: 'preguntas', nombre: 'Preguntas para conversar', emoji: '💬', color: '#6fe0d0' },
+    { id: 'conoces', nombre: '¿Qué tanto me conoces?', emoji: '🕵️', color: '#c084fc',
+      cargar: () => import('./conoces/conoces.js') },
+    { id: 'probable', nombre: '¿Quién es más probable que…?', emoji: '🫵', color: '#f59ad6',
+      cargar: () => import('./probable/probable.js') },
+    { id: 'prefieres', nombre: '¿Qué prefieres?', emoji: '🤔', color: '#8fb4ff',
+      cargar: () => import('./prefieres/prefieres.js') },
+    { id: 'preguntas', nombre: 'Preguntas para conversar', emoji: '💬', color: '#6fe0d0',
+      cargar: () => import('./preguntas/preguntas.js') },
   ] },
   { nombre: 'Atrevidos', emoji: '🔥', juegos: [
     { id: 'verdad', nombre: 'Verdad o reto', emoji: '😈', color: '#ff5252' },

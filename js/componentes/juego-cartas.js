@@ -13,6 +13,9 @@ import {
   textoRonda, crearEscenaTurno, prepararFinal,
 } from './partida.js';
 
+/** Suma de un turno; las faltas restan, pero nunca deja el turno bajo cero. */
+const sumar = (jugadas) => Math.max(0, jugadas.reduce((s, j) => s + j.puntos, 0));
+
 /**
  * Crea un juego completo. Opciones:
  *  - url:               dirección del cartas.json
@@ -25,7 +28,9 @@ import {
  *  - segundosPorCarta:  ritmo estimado, para saber si alcanzan las cartas
  *  - respuestas:        [{ puntos, boton, detalle }] de menor a mayor puntaje
  *  - unidad:            ['acierto', 'aciertos']
- *  - extraCarta(contenido, partida): nodo opcional dentro de cada carta
+ *  - notaResumen(carta): texto pequeño bajo cada carta en el resumen (opcional)
+ *  - sinPista:          no mostrar la segunda parte de la carta como pista
+ *  - extraCarta(contenido, partida, carta): nodo opcional dentro de cada carta
  */
 export function crearJuegoDeCartas(contenedor, ficha, juego) {
   const jugadores = leerJugadores();
@@ -44,7 +49,7 @@ export function crearJuegoDeCartas(contenedor, ficha, juego) {
   function configurar() {
     partida = null;
     fase(...nodosConfiguracion({
-      ficha, contenido, config, reglas: juego.reglas, opciones: juego.opciones,
+      ficha, contenido, config, elegirModo: true, reglas: juego.reglas, opciones: juego.opciones,
       tiempos: [30, 60, 90], rondas: [1, 2, 3, 5],
       necesita: (c) => Math.ceil((c.rondas * 2 * c.segundos) / juego.segundosPorCarta),
       alEmpezar: () => iniciar(),
@@ -104,7 +109,7 @@ export function crearJuegoDeCartas(contenedor, ficha, juego) {
     const mesa = crear('div.turno-mesa', { 'aria-live': 'polite' });
     const total = crear('span.turno-aciertos', { 'aria-label': `Van en ${juego.unidad[1]}` }, '0');
     const botonPasar = crear('button.boton.boton-pasar', { type: 'button', onclick: () => responder(0) });
-    const botones = juego.respuestas.map((r, i) => crear(`button.boton.boton-acierto${i ? '.boton-extra' : ''}`, {
+    const botones = juego.respuestas.map((r, i) => crear(`button.boton.boton-acierto${r.puntos < 0 ? '.boton-falta' : i ? '.boton-extra' : ''}`, {
       type: 'button', onclick: () => responder(r.puntos),
     }, r.boton, r.detalle && crear('span.boton-detalle', {}, r.detalle)));
     const escena = crearEscenaTurno({
@@ -129,8 +134,8 @@ export function crearJuegoDeCartas(contenedor, ficha, juego) {
           crear('span.carta-categoria', {}, emoji(carta.categoria.emoji), carta.categoria.nombre),
           crear('div', {},
             crear('p.carta-texto', { estilo: { 'font-size': `${tamanoTexto(carta.texto, ancho)}px` } }, carta.texto),
-            carta.pista && crear('p.carta-pista', {}, carta.pista)),
-          juego.extraCarta?.(contenido, partida) || crear('span')),
+            !juego.sinPista && carta.pista && crear('p.carta-pista', {}, carta.pista)),
+          juego.extraCarta?.(contenido, partida, carta) || crear('span')),
       });
       mesa.append(tarjeta.elemento);
       tarjeta.voltear();
@@ -141,11 +146,11 @@ export function crearJuegoDeCartas(contenedor, ficha, juego) {
       if (terminado || !escena.corriendo || performance.now() < listoDesde) return;
       if (!puntos && pases === 0) return;
       jugadas.push({ carta, puntos });
-      if (puntos) {
-        sonido.acierto();
-        total.textContent = String(jugadas.reduce((s, j) => s + j.puntos, 0));
-      } else { pases--; sonido.pasar(); pintarPases(); }
-      tarjeta.salir(puntos ? 'arriba' : 'lado');
+      total.textContent = String(sumar(jugadas));
+      if (puntos > 0) sonido.acierto();
+      else if (puntos < 0) sonido.final();
+      else { pases--; sonido.pasar(); pintarPases(); }
+      tarjeta.salir(puntos > 0 ? 'arriba' : 'lado');
       siguiente();
     }
 
@@ -183,8 +188,8 @@ export function crearJuegoDeCartas(contenedor, ficha, juego) {
     const { nombre } = jugadores[adivina];
 
     function recalcular() {
-      const n = jugadas.filter((j) => j.puntos).length;
-      const suma = jugadas.reduce((s, j) => s + j.puntos, 0);
+      const n = jugadas.filter((j) => j.puntos > 0).length;
+      const suma = sumar(jugadas);
       partida.puntos = [...base];
       partida.puntos[adivina] += suma;
       titulo.textContent = n === 0 ? 'Ninguna…' : n === 1 ? '¡1 acierto!' : `¡${n} aciertos!`;
@@ -206,10 +211,12 @@ export function crearJuegoDeCartas(contenedor, ficha, juego) {
           recalcular();
         },
       }, crear('span.jugada-texto', {}, j.carta.texto,
+        juego.notaResumen && crear('span.jugada-nota', {}, juego.notaResumen(j.carta)),
         j.ultima && crear('span.jugada-nota', {}, 'Se acabó el tiempo')), marca);
       function pintar() {
         boton.setAttribute('aria-pressed', String(j.puntos > 0));
-        marca.textContent = !j.puntos ? '' : variosPuntos ? `+${j.puntos}` : '✓';
+        boton.classList.toggle('falta', j.puntos < 0);
+        marca.textContent = !j.puntos ? '' : j.puntos < 0 ? '−1' : variosPuntos ? `+${j.puntos}` : '✓';
       }
       pintar();
       return crear('li', {}, boton);
