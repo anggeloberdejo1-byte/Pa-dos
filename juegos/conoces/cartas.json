@@ -1,0 +1,161 @@
+{
+  "_ayuda": [
+    "Formato: Frase en primera persona | opción | opción | opción | opción"
+  ],
+  "categorias": [
+    {
+      "id": "gustos",
+      "nombre": "Gustos",
+      "emoji": "🍦"
+    },
+    {
+      "id": "personalidad",
+      "nombre": "Forma de ser",
+      "emoji": "🧠"
+    },
+    {
+      "id": "vida",
+      "nombre": "Vida y sueños",
+      "emoji": "✈️"
+    },
+    {
+      "id": "situaciones",
+      "nombre": "¿Qué haría yo?",
+      "emoji": "🎲"
+    }
+  ],
+  "cartas": {
+    "gustos": {
+      "suave": [
+        "Si solo pudiera comer una cosa el resto de mi vida, sería… | Pizza | Arroz con pollo | Sushi | Tacos",
+        "Mi momento favorito del día es… | La mañana temprano | El mediodía | El atardecer | La madrugada",
+        "Mi plan ideal de domingo es… | Dormir y ver series | Playa o río | Comer con la familia | Salir de compras",
+        "Si pongo música para limpiar la casa, pongo… | Salsa o merengue | Bachata | Reguetón | Rock o pop",
+        "Mi postre preferido es… | Helado | Chocolate | Flan o tres leches | Fruta",
+        "Prefiero ver películas de… | Comedia | Terror | Acción | Romance",
+        "Mi bebida de todos los días sería… | Café | Jugo natural | Refresco | Agua",
+        "El clima perfecto para mí es… | Sol fuerte | Lluvia y frío | Fresco con brisa | Nublado",
+        "Si me regalan un día libre, lo uso para… | Descansar | Pasear | Adelantar pendientes | Ver amigos",
+        "Mi lugar preferido de la casa es… | La cama | El sofá | La cocina | El balcón o patio",
+        "La comida que nunca rechazo es… | Pollo a la brasa | Ceviche | Hamburguesa | Pasta",
+        "El color que más uso es… | Negro | Blanco | Azul | Uno llamativo",
+        "En una fiesta me encuentras… | En la pista | Junto a la comida | Conversando | Buscando la salida",
+        "Mi mascota ideal sería… | Perro | Gato | Algo exótico | Ninguna",
+        "Mi red social favorita es… | Instagram | TikTok | YouTube | WhatsApp",
+        "En el desayuno ideal no puede faltar… | Mangú o plátano | Huevos | Pan con algo rico | Solo café",
+        "El sabor de helado que pido siempre es… | Chocolate | Vainilla | Fresa | Uno raro",
+        "Mi estación de radio mental toca todo el día… | Salsa | Pop | Reguetón | Baladas viejas"
+      ],
+      "romantico": [
+        "Mi regalo ideal sería… | Un viaje | Algo hecho a mano | Ropa o perfume | Una cena sorpresa",
+        "La cita perfecta para mí es… | Cena elegante | Cine y helado | Aventura al aire libre | Quedarnos en casa",
+        "La canción que más me enamora es una… | Bachata | Balada | Salsa romántica | Canción en inglés",
+        "El detalle que más valoro es… | Un mensaje bonito | Que me cocinen | Un abrazo largo | Un regalo inesperado",
+        "El apodo cariñoso que más me gusta es… | Mi amor | Uno inventado por nosotros | Bebé | Mi nombre, dicho bonito"
+      ],
+      "picante": [
+        "Lo que más me atrae a primera vista es… | La sonrisa | Los ojos | El cuerpo | La voz",
+        "Donde más me gusta que me besen es… | El cuello | La boca | La espalda | La frente",
+        "Prefiero una noche de… | Masajes | Baile pegado | Besos sin prisa | Juegos atrevidos",
+        "Lo que más me seduce es… | El perfume | La mirada | La forma de hablar | El buen humor",
+        "El beso que más me gusta es… | El lento | El robado | El de despedida | El que no termina"
+      ]
+    },
+    "personalidad": {
+      "suave": [
+        "Cuando me enojo, yo… | Me quedo en silencio | Lo digo de una vez | Me voy un rato | Hago un drama",
+        "Mi mayor miedo es a… | Los insectos | Las alturas | La oscuridad | Hablar en público",
+        "Cuando algo me preocupa… | Lo hablo enseguida | Me lo guardo | Como de más | Duermo",
+        "Al llegar a un lugar nuevo, yo… | Hablo con todos | Observo primero | Me pego a alguien conocido | Reviso el teléfono",
+        "Mi peor defecto es… | La impaciencia | El desorden | La terquedad | Llegar tarde",
+        "Lo que más me hace reír es… | Los videos de caídas | Los memes | El humor negro | Mis propias ocurrencias",
+        "Si pierdo en un juego, yo… | Pido revancha | Me río | Digo que hicieron trampa | Me pico en silencio",
+        "Si me gano la lotería, lo primero que hago es… | Viajar | Comprar una casa | Ayudar a mi familia | No contárselo a nadie",
+        "Cuando suena la alarma, yo… | Me levanto enseguida | La pospongo mil veces | La apago y sigo | Me despierto antes",
+        "Al tomar decisiones uso más… | La cabeza | El corazón | El consejo de otros | La suerte",
+        "Si alguien me cae mal, yo… | Se me nota en la cara | Disimulo perfecto | Lo evito | Se lo digo",
+        "En una emergencia, yo… | Mantengo la calma | Grito primero | Busco ayuda | Me bloqueo",
+        "Mi superpoder sería… | Volar | Leer la mente | Ser invisible | Viajar en el tiempo",
+        "Lo que más me molesta es… | El ruido al comer | La impuntualidad | El desorden | Que me interrumpan",
+        "Cuando me enfermo, yo… | Pido mimos | Finjo que estoy bien | Creo que me muero | Busco síntomas en internet"
+      ],
+      "romantico": [
+        "Cuando estoy enamorado o enamorada, yo… | Lo grito al mundo | Me pongo tímido | Escribo a cada rato | Cocino o regalo cosas",
+        "Para reconciliarme prefiero… | Hablarlo largo | Un abrazo | Un chiste | Esperar a que se pase",
+        "Lo que más me enamora de alguien es… | Que me haga reír | Su inteligencia | Su ternura | Su seguridad",
+        "Demuestro amor sobre todo con… | Palabras | Abrazos y besos | Tiempo juntos | Ayuda y detalles",
+        "Si discutimos, suelo… | Ceder primero | Esperar disculpas | Querer tener la razón | Llorar"
+      ],
+      "picante": [
+        "En la coquetería, yo soy… | Directo | De indirectas | De miradas | Me hago el difícil",
+        "Mis celos, del uno al diez, son… | De cero a tres | De cuatro a seis | De siete a nueve | Once",
+        "Tomo la iniciativa… | Siempre | Casi siempre | A veces | Espero a que me busquen",
+        "Si me ponen un reto atrevido, yo… | Lo hago sin pensar | Negocio primero | Me río y lo evito | Lo hago, pero con las luces apagadas"
+      ]
+    },
+    "vida": {
+      "suave": [
+        "Si pudiera vivir en otro país, elegiría… | España | Estados Unidos | Japón | Uno con playa en Latinoamérica",
+        "De niño o niña, yo era… | Travieso | Tímido | Estudioso | Dramático",
+        "El trabajo de mis sueños sería… | Artista | Dueño de mi negocio | Viajero profesional | Uno desde casa",
+        "Mi materia favorita en la escuela era… | Educación física | Matemáticas | Arte o música | El recreo",
+        "En mi maleta nunca falta… | El cargador | Ropa de más | Comida | Medicinas",
+        "Para gastar dinero, soy… | Ahorrativo | Gastador feliz | Gasto y me arrepiento | Solo en ofertas",
+        "Si fuera famoso, sería por… | Cantar o bailar | Hacer reír | Cocinar | Un escándalo",
+        "El viaje que más quiero hacer es a… | Europa | Asia | Machu Picchu | Una isla del Caribe",
+        "Si pudiera aprender algo hoy, sería… | Un idioma | Un instrumento | A cocinar mejor | A bailar mejor",
+        "Lo primero que hago al despertar es… | Ver el teléfono | Ir al baño | Buscar café | Volver a dormir",
+        "Mi habilidad secreta es… | Imitar voces | Dormir donde sea | Recordar detalles | Encontrar ofertas",
+        "Si me pierdo en la selva, yo… | Sobrevivo sin problema | Lloro la primera hora | Hago amigos animales | Duro diez minutos",
+        "Lo que más extraño de la infancia es… | Los juegos en la calle | La comida de la abuela | No tener cuentas | Las vacaciones",
+        "Mi etapa más vergonzosa fue… | La niñez | La adolescencia | Los veinte | Todavía sigue",
+        "A mi edad de ochenta, me imagino… | Bailando | Viajando | Contando historias | Regañando a todos",
+        "Si escribiera un libro, sería de… | Misterio | Mi propia vida | Recetas | Chistes"
+      ],
+      "romantico": [
+        "Nuestra boda soñada sería… | En la playa | En una iglesia | Íntima en casa | Una fiesta enorme",
+        "Mi recuerdo favorito con mi pareja es… | El primer beso | Un viaje | Un día cualquiera | Una locura que hicimos",
+        "De nuestra primera cita, lo que más recuerdo es… | Los nervios | La ropa | La conversación | Lo que comimos",
+        "En el futuro nos imagino… | Con casa propia | Viajando mucho | Con una familia grande | Igual que hoy, pero con más dinero",
+        "La mascota de nuestra familia será… | Un perro | Un gato | Los dos | Una planta, y con suerte"
+      ],
+      "picante": [
+        "La locura que me falta por hacer es… | Nadar sin ropa | Un viaje sin avisar | Un tatuaje en pareja | Cantarle a alguien en público",
+        "Para una escapada romántica elijo… | Cabaña con jacuzzi | Hotel en la ciudad | Carpa en la playa | Nuestra casa sin visitas",
+        "Mi prenda favorita en mi pareja es… | Una camisa mía | Algo elegante | Ropa deportiva | Ninguna"
+      ]
+    },
+    "situaciones": {
+      "suave": [
+        "Si encuentro dinero en la calle, yo… | Busco al dueño | Me lo guardo | Invito a comer | Miro si hay cámaras",
+        "Si me sirven algo que no me gusta… | Me lo como igual | Digo la verdad | Lo escondo | Digo que ya comí",
+        "Si hay un ruido raro de noche, yo… | Voy a investigar | Mando a mi pareja | Me tapo con la sábana | Agarro la chancla",
+        "Si se daña la película en el mejor momento… | La busco en otro lado | Me invento el final | Me enojo | Me duermo",
+        "Si llego a una fiesta y no conozco a nadie… | Hago amigos | Me voy temprano | Ataco la comida | Llamo a alguien",
+        "Si mi equipo pierde la final… | Lloro | Culpo al árbitro | Ni me entero | Celebro igual",
+        "Si veo una cucaracha voladora, yo… | Grito y corro | La enfrento | Cierro la puerta y me mudo | Llamo refuerzos",
+        "Si se va la luz, yo… | Busco velas | Salgo a ver si es en todas partes | Me duermo | Cuento historias",
+        "Si me toca cantar en karaoke, canto… | Una balada dramática | Una salsa | Algo en inglés inventado | No canto ni loco",
+        "Si un desconocido me saluda, yo… | Saludo como si nada | Pregunto quién es | Me hago el loco | Saludo y luego pienso toda la noche",
+        "Si me queda un pedazo de pizza, yo… | Lo comparto | Me lo como rápido | Lo guardo | Lo negocio",
+        "Si me mandan un audio de cinco minutos… | Lo escucho en velocidad rápida | Lo escucho completo | Respondo sin oírlo | Pido que lo escriban",
+        "Si me toca hacer fila larga, yo… | Hago conversación | Miro el teléfono | Me desespero | Mando a otra persona",
+        "Si me invitan a un plan que no quiero, yo… | Digo que no | Invento una excusa | Digo que sí y cancelo | Voy y la paso bien",
+        "Si me regalan algo feo, yo… | Finjo que me encanta | Lo cambio | Lo regalo a otro | Se me nota enseguida"
+      ],
+      "romantico": [
+        "Si mi pareja está triste, yo… | Le hago reír | La abrazo en silencio | Le cocino algo | Le doy consejos",
+        "Si olvido nuestro aniversario, yo… | Lo admito | Invento una sorpresa en minutos | Digo que era una broma | Nunca se me olvida",
+        "Si pudiera repetir un día juntos, sería… | El primero | Uno de viaje | Uno de fiesta | Ayer mismo",
+        "Si me dedican una canción en público, yo… | Lloro | Me escondo | Canto también | Lo grabo todo"
+      ],
+      "picante": [
+        "Si estamos solos en el ascensor, yo… | Robo un beso | Agarro una mano | Miro los números | Presiono todos los botones",
+        "Si suena un reguetón pegado, yo… | Perreo sin pena | Bailo suavecito | Solo si nadie mira | Pido una bachata",
+        "Si mi pareja me vence en este juego, yo… | Pago con besos | Exijo revancha | Digo que me dejé ganar | Cobro venganza luego",
+        "Si nos vamos de viaje y hay una sola cama pequeña… | Perfecto | Yo pido la orilla | Dormimos abrazados | Alguien al piso",
+        "Si me mandan un mensaje atrevido, yo… | Respondo algo peor | Me pongo rojo | Mando un emoji | Digo: ven y dímelo"
+      ]
+    }
+  }
+}
